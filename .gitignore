@@ -1,0 +1,24 @@
+# Private coursework documents, including renamed copies.
+*[Pp][Rr][Oo][Pp][Oo][Ss][Aa][Ll]*
+*[Ii][Nn][Ss][Tt][Rr][Uu][Cc][Tt][Ii][Oo][Nn]*
+private/
+
+# Local R state and generated notebook output.
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.nb.html
+*_files/
+*_cache/
+
+# Download intermediates and machine-specific files.
+*.zip
+*.part
+.DS_Store
+.env
+.env.*
+.Renviron
+.aws/
+.codex/
+.agents/

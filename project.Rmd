@@ -1,0 +1,208 @@
+---
+title: "STAT 139: Data Loading and Exploration"
+output:
+  html_notebook:
+    toc: true
+---
+
+## Setup
+
+Open `finalproj_139.Rproj` before running this notebook. Download the source files
+once with `source("download_data.R")`. See `README.md` for sources and citations.
+
+```{r setup, message=FALSE}
+# Run once if needed:
+# install.packages(c("dplyr", "tidyr", "ggplot2", "scales", "jsonlite", "rmarkdown"))
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+knitr::opts_chunk$set(message = FALSE, fig.width = 8, fig.height = 4.5)
+if (requireNamespace("ragg", quietly = TRUE)) knitr::opts_chunk$set(dev = "ragg_png")
+theme_set(theme_minimal(base_size = 12) +
+            theme(plot.margin = margin(t = 8, r = 12, b = 8, l = 18)))
+
+# Working definition of Latin America: 20 sovereign countries.
+country_codes <- c("ARG", "BOL", "BRA", "CHL", "COL", "CRI", "CUB", "DOM", "ECU", "SLV",
+                   "GTM", "HTI", "HND", "MEX", "NIC", "PAN", "PRY", "PER", "URY", "VEN")
+start_year <- 1960
+end_year <- 2025
+```
+
+## Check the local files
+
+```{r files}
+files <- c(GDP = "data/gdp_per_capita.csv", Population = "data/population.csv",
+           Inflation = "data/inflation.csv", UCDP = "data/ucdp.csv", VDem = "data/vdem.RData")
+data.frame(dataset = names(files), available = file.exists(files), path = unname(files))
+wdi_ready <- all(file.exists(files[c("GDP", "Population", "Inflation")]))
+ucdp_ready <- file.exists(files["UCDP"])
+vdem_ready <- file.exists(files["VDem"])
+if (!wdi_ready) {
+  cat("World Bank data are pending. Download them before running the economic plots.\n")
+}
+```
+
+## Load World Bank data
+
+World Bank downloads have four metadata lines before the CSV header. This small
+helper reshapes their year columns into one observation per country and year.
+The source files contain worldwide data; `economics` keeps the countries above.
+
+```{r load-world-bank, eval=wdi_ready}
+read_wdi <- function(path, variable) {
+  read.csv(path, skip = 4, check.names = FALSE, na.strings = c("", "NA"),
+           fileEncoding = "UTF-8-BOM") |>
+    select(country = `Country Name`, iso3 = `Country Code`, matches("^[0-9]{4}$")) |>
+    pivot_longer(matches("^[0-9]{4}$"), names_to = "year", values_to = variable) |>
+    mutate(year = as.integer(year)) |>
+    filter(iso3 %in% country_codes, year >= start_year, year <= end_year)
+}
+
+gdp <- read_wdi(files["GDP"], "gdp_per_capita")
+population <- read_wdi(files["Population"], "population")
+inflation <- read_wdi(files["Inflation"], "inflation")
+stopifnot(!anyDuplicated(gdp[c("iso3", "year")]),
+          !anyDuplicated(population[c("iso3", "year")]),
+          !anyDuplicated(inflation[c("iso3", "year")]))
+
+economics <- gdp |>
+  left_join(select(population, -country), by = c("iso3", "year")) |>
+  left_join(select(inflation, -country), by = c("iso3", "year")) |>
+  arrange(iso3, year) |>
+  group_by(iso3) |>
+  mutate(gdp_growth = if_else(year - lag(year) == 1 &
+                               gdp_per_capita > 0 & lag(gdp_per_capita) > 0,
+                             100 * (gdp_per_capita / lag(gdp_per_capita) - 1), NA_real_)) |>
+  ungroup()
+head(economics)
+```
+
+GDP per capita is in constant 2015 US dollars, population is in people, and
+inflation and GDP growth are annual percentages. Missing values remain `NA`.
+Growth is missing if either required GDP value is unavailable. These plots pool
+country-years with equal weight; observations from the same country are related.
+
+```{r basic-checks, eval=wdi_ready}
+economics |> summarise(countries = n_distinct(iso3), rows = n(),
+                       first_year = min(year), last_year = max(year))
+economics |> summarise(across(c(gdp_per_capita, population, inflation, gdp_growth),
+                               ~ sum(is.na(.x)), .names = "{.col}_missing"))
+summary(select(economics, gdp_per_capita, population, inflation, gdp_growth))
+```
+
+## Basic distribution graphs
+
+Missing observations are excluded from each graph. The GDP and population plots
+use logarithmic axes and positive values. Inflation uses a signed pseudo-log
+axis to retain negative inflation and extreme values without trimming.
+
+```{r gdp-distribution, eval=wdi_ready}
+economics |> filter(is.finite(gdp_per_capita), gdp_per_capita > 0) |>
+  ggplot(aes(gdp_per_capita)) +
+  geom_histogram(bins = 30, fill = "steelblue", colour = "white") +
+  scale_x_log10(labels = scales::label_dollar(accuracy = 1)) +
+  labs(title = "Real GDP per capita", x = "Constant 2015 US dollars (log scale)", y = "Country-years")
+```
+
+```{r growth-distribution, eval=wdi_ready}
+economics |> filter(is.finite(gdp_growth)) |>
+  ggplot(aes(gdp_growth)) +
+  geom_histogram(bins = 30, fill = "steelblue", colour = "white") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  labs(title = "Annual real GDP per capita growth", x = "Annual change (%)", y = "Country-years")
+```
+
+```{r population-distribution, eval=wdi_ready}
+economics |> filter(is.finite(population), population > 0) |>
+  ggplot(aes(population)) +
+  geom_histogram(bins = 30, fill = "steelblue", colour = "white") +
+  scale_x_log10(labels = scales::label_number(scale = 1e-6, suffix = "m")) +
+  labs(title = "Population", x = "People in millions (log scale)", y = "Country-years")
+```
+
+```{r inflation-distribution, eval=wdi_ready}
+economics |> filter(is.finite(inflation)) |>
+  ggplot(aes(inflation)) +
+  geom_histogram(bins = 30, fill = "steelblue", colour = "white") +
+  scale_x_continuous(trans = scales::pseudo_log_trans(sigma = 1, base = 10),
+                     breaks = c(-10, 0, 10, 100, 1000, 10000),
+                     labels = scales::label_comma(), minor_breaks = NULL) +
+  labs(title = "Consumer price inflation", x = "Annual inflation (%) — signed pseudo-log scale",
+       y = "Country-years")
+```
+
+## Load UCDP conflict data
+
+UCDP/PRIO 26.1 contains **conflict-year** records for 1946–2025, not a complete
+country-year panel. Internal conflicts are types 3 and 4. These counts describe
+active conflict-years; they are not counts of conflict onsets. The full history
+is kept in `ucdp` for the team's later onset construction.
+
+```{r load-conflict, eval=ucdp_ready}
+ucdp <- read.csv(files["UCDP"], na.strings = c("", "NA"))
+stopifnot(all(as.character(ucdp$version) == "26.1"),
+          !anyDuplicated(ucdp[c("conflict_id", "year")]))
+
+# Gleditsch-Ward codes for the same 20 countries (UCDP codebook, Appendix 1).
+gw_codes <- c(160, 145, 140, 155, 100, 94, 40, 42, 130, 92,
+              90, 41, 91, 70, 93, 95, 150, 135, 165, 101)
+ucdp_latin_america <- ucdp |>
+  mutate(gwno_loc = as.character(gwno_loc)) |>
+  separate_rows(gwno_loc, sep = ",\\s*") |>
+  filter(as.integer(gwno_loc) %in% gw_codes, year >= start_year, year <= end_year) |>
+  distinct(conflict_id, year, .keep_all = TRUE)
+internal_conflicts <- filter(ucdp_latin_america, type_of_conflict %in% c(3, 4))
+head(internal_conflicts)
+```
+
+```{r conflict-distribution, eval=ucdp_ready}
+ucdp_latin_america |>
+  mutate(type = factor(type_of_conflict, levels = 1:4,
+                       labels = c("Extrasystemic", "Interstate", "Internal", "Internationalized internal"))) |>
+  ggplot(aes(type)) + geom_bar(fill = "steelblue") + coord_flip() +
+  labs(title = "Recorded conflict types in Latin America", x = NULL, y = "Active conflict-years")
+```
+
+## Load optional datasets
+
+V-Dem is kept separate for now. Its electoral democracy index ranges from 0 to 1;
+larger values indicate more electoral democracy.
+
+```{r load-vdem, eval=vdem_ready}
+vdem_env <- new.env()
+load(files["VDem"], envir = vdem_env)
+vdem <- vdem_env$vdem |>
+  select(country_name, country_text_id, year, v2x_polyarchy, v2x_libdem) |>
+  filter(country_text_id %in% country_codes, year >= start_year, year <= end_year)
+rm(vdem_env)
+head(vdem)
+```
+
+```{r democracy-distribution, eval=vdem_ready}
+vdem |> filter(!is.na(v2x_polyarchy)) |>
+  ggplot(aes(v2x_polyarchy)) +
+  geom_histogram(bins = 25, fill = "steelblue", colour = "white") +
+  labs(title = "Electoral democracy", x = "V-Dem electoral democracy index (0–1)", y = "Country-years")
+```
+
+The victimhood replication data have study/effect-level observations. Load the
+available tabular files and inspect their column names before selecting variables
+or joining to country-year data. No published replication code is executed here.
+
+```{r load-victimhood}
+victimhood_files <- list.files("data/victimhood", pattern = "\\.(csv|tab|tsv)$",
+                               full.names = TRUE, recursive = TRUE, ignore.case = TRUE)
+victimhood <- setNames(lapply(victimhood_files, function(path) {
+  if (grepl("\\.csv$", path, ignore.case = TRUE)) {
+    read.csv(path, check.names = FALSE, na.strings = c("", "NA"))
+  } else {
+    read.delim(path, check.names = FALSE, na.strings = c("", "NA"))
+  }
+}), sub("^data/victimhood/", "", victimhood_files))
+if (length(victimhood)) {
+  print(data.frame(file = names(victimhood), rows = vapply(victimhood, nrow, integer(1))))
+  lapply(victimhood, names)
+} else {
+  cat("No victimhood CSV/TSV files are available yet. Check the download and any nested archives.\n")
+}
+```
