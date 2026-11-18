@@ -1,0 +1,108 @@
+"variable","level","n_at_level","n_missing","n_nonmissing"
+"conflict_type","Internal",1135,0,1544
+"conflict_type","Internationalized internal",361,0,1544
+"conflict_type","Interstate",48,0,1544
+"incompatibility_category","Government",738,0,1544
+"incompatibility_category","Government and territory",11,0,1544
+"incompatibility_category","Territory",795,0,1544
+"intensity","Minor armed conflict",1240,0,1544
+"intensity","War",304,0,1544
+"location","Afghanistan",45,0,1544
+"location","Afghanistan, Pakistan",1,0,1544
+"location","Afghanistan, United Kingdom, United States of America",1,0,1544
+"location","Algeria",30,0,1544
+"location","Angola",29,0,1544
+"location","Australia, Iraq, United Kingdom, United States of America",1,0,1544
+"location","Azerbaijan",19,0,1544
+"location","Bangladesh",6,0,1544
+"location","Benin",3,0,1544
+"location","Bosnia-Herzegovina",10,0,1544
+"location","Burkina Faso",13,0,1544
+"location","Burundi",24,0,1544
+"location","Cambodia (Kampuchea)",9,0,1544
+"location","Cambodia (Kampuchea), Thailand",1,0,1544
+"location","Cameroon",20,0,1544
+"location","Cameroon, Nigeria",1,0,1544
+"location","Central African Republic",19,0,1544
+"location","Chad",29,0,1544
+"location","China",1,0,1544
+"location","China, India",1,0,1544
+"location","Colombia",35,0,1544
+"location","Comoros",1,0,1544
+"location","Congo",6,0,1544
+"location","Croatia",4,0,1544
+"location","DR Congo (Zaire)",38,0,1544
+"location","Djibouti",5,0,1544
+"location","Djibouti, Eritrea",1,0,1544
+"location","Ecuador, Peru",1,0,1544
+"location","Egypt",18,0,1544
+"location","El Salvador",2,0,1544
+"location","Eritrea",3,0,1544
+"location","Eritrea, Ethiopia",4,0,1544
+"location","Ethiopia",63,0,1544
+"location","Georgia",8,0,1544
+"location","Guatemala",6,0,1544
+"location","Guinea",2,0,1544
+"location","Guinea-Bissau",2,0,1544
+"location","Haiti",3,0,1544
+"location","India",140,0,1544
+"location","India, Pakistan",20,0,1544
+"location","Indonesia",20,0,1544
+"location","Iran",25,0,1544
+"location","Iran, Israel",7,0,1544
+"location","Iraq",32,0,1544
+"location","Iraq, Kuwait",2,0,1544
+"location","Israel",41,0,1544
+"location","Ivory Coast",4,0,1544
+"location","Jordan",1,0,1544
+"location","Kenya",10,0,1544
+"location","Kyrgyzstan, Tajikistan",2,0,1544
+"location","Laos",1,0,1544
+"location","Lebanon",4,0,1544
+"location","Lesotho",1,0,1544
+"location","Liberia",5,0,1544
+"location","Libya",12,0,1544
+"location","Malaysia",1,0,1544
+"location","Mali",34,0,1544
+"location","Mauritania",1,0,1544
+"location","Mexico",2,0,1544
+"location","Moldova",1,0,1544
+"location","Mozambique",14,0,1544
+"location","Myanmar (Burma)",107,0,1544
+"location","Nepal",11,0,1544
+"location","Nicaragua",1,0,1544
+"location","Niger",21,0,1544
+"location","Nigeria",31,0,1544
+"location","North Macedonia",1,0,1544
+"location","Pakistan",46,0,1544
+"location","Papua New Guinea",6,0,1544
+"location","Peru",14,0,1544
+"location","Philippines",71,0,1544
+"location","Russia (Soviet Union)",35,0,1544
+"location","Russia (Soviet Union), Ukraine",3,0,1544
+"location","Rwanda",22,0,1544
+"location","Senegal",9,0,1544
+"location","Serbia (Yugoslavia)",5,0,1544
+"location","Sierra Leone",11,0,1544
+"location","Somalia",32,0,1544
+"location","South Sudan",11,0,1544
+"location","South Sudan, Sudan",1,0,1544
+"location","Spain",1,0,1544
+"location","Sri Lanka",19,0,1544
+"location","Sudan",35,0,1544
+"location","Syria",34,0,1544
+"location","Tajikistan",12,0,1544
+"location","Tanzania",1,0,1544
+"location","Thailand",22,0,1544
+"location","Togo",3,0,1544
+"location","Trinidad and Tobago",1,0,1544
+"location","Tunisia",4,0,1544
+"location","Turkey",43,0,1544
+"location","Uganda",27,0,1544
+"location","Ukraine",12,0,1544
+"location","United Kingdom",3,0,1544
+"location","United Kingdom, United States of America, Yemen (North Yemen)",1,0,1544
+"location","United States of America",18,0,1544
+"location","Uzbekistan",3,0,1544
+"location","Venezuela",1,0,1544
+"location","Yemen (North Yemen)",21,0,1544

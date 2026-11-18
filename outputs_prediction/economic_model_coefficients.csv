@@ -1,0 +1,6 @@
+"term","coefficient"
+"(Intercept)",-5.28318982662279
+"log_population",0.356583778841592
+"prior_internal_conflict",0.711236818622519
+"log_gdp_per_capita",-0.589999895162063
+"gdp_growth_pct",-0.0112943118834253

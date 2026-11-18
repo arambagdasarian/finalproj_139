@@ -1,0 +1,125 @@
+---
+title: "Economic conditions and armed conflict — preliminary EDA"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+show_plot <- function(path) {
+  cat('<img alt="EDA figure" style="width:100%;max-width:1000px" src="',
+      base64enc::dataURI(file = path, mime = "image/png"), '" />\n', sep = "")
+}
+```
+
+## Scope and units of observation
+
+This preliminary EDA evaluates the supplied files before constructing a prediction dataset. The economic tables describe World Bank economy-years in 1990–2024 after removing regional, income, and lending aggregates. Territories remain included pending a state membership and country-code crosswalk. The conflict tables describe UCDP active conflict-years in the same window, across all conflict types. Their denominators differ. The companion country and location frequency tables list all observed levels in the downloadable categorical summary.
+
+The 1990–2024 window is a provisional choice. It supports prediction through 2025 using the supplied UCDP v26.1 records. It does not cover the proposed historical cases' original crises in the late 1970s and early 1980s. Extending the window would require reassessing missingness and historical state boundaries.
+
+`sources.csv` is a provenance log, with download URLs, retrieval dates, and checksums. It is not an observational dataset.
+
+```{r}
+knitr::kable(sample_flow)
+```
+
+## Continuous variables
+
+GDP per capita is measured in constant 2015 US dollars, population in persons, and inflation and GDP per capita growth in percent. Growth is calculated as 100 times the proportional change from the previous calendar year within an economy. A missing or nonpositive GDP level prevents calculation. Summary statistics pool economy-years with equal weight and describe available observations for each variable separately. They are not population-weighted global averages.
+
+```{r}
+knitr::kable(continuous, digits = 2)
+```
+
+## Categorical variables
+
+Missing and non-missing counts are repeated across a variable's levels. Level counts exclude missing values. A downturn means GDP per capita growth is below zero. Conflict type and intensity are categories, despite their numeric codes in the original file. Conflict identifiers and country codes are identifiers and should not be averaged.
+
+```{r}
+knitr::kable(filter(categorical, !variable %in% c("country", "location")))
+```
+
+```{r}
+knitr::kable(filter(categorical, variable %in% c("country", "location")))
+```
+
+## Missingness and unusual observations
+
+In the provisional sample of `r format(nrow(wdi_eda), big.mark = ',')` economy-years, GDP per capita is missing in `r sum(is.na(wdi_eda$gdp_per_capita))` observations, growth in `r sum(is.na(wdi_eda$gdp_growth_pct))`, population in `r sum(is.na(wdi_eda$population))`, and inflation in `r sum(is.na(wdi_eda$inflation_pct))`. Inflation therefore has the largest missing-data burden. Requiring all four variables would leave `r sum(complete.cases(wdi_eda[economic_variables]))` economy-years before the conflict merge and eligibility restrictions.
+
+Inflation's mean is `r round(mean(wdi_eda$inflation_pct, na.rm = TRUE), 2)` percent versus a median of `r round(median(wdi_eda$inflation_pct, na.rm = TRUE), 2)` percent. This large difference indicates a strongly right-skewed distribution. GDP growth has `r sum(wdi_eda$gdp_growth_pct < 0, na.rm = TRUE)` declining economy-years among `r sum(!is.na(wdi_eda$gdp_growth_pct))` observed growth values. These counts describe economic conditions and do not yet establish their association with conflict.
+
+```{r results='asis'}
+show_plot("outputs/missingness.png")
+show_plot("outputs/distributions.png")
+```
+
+```{r}
+knitr::kable(extremes, digits = 2)
+```
+
+Extreme values are retained. High inflation may reflect genuine hyperinflation, and large growth changes may reflect crises, recovery, or reporting issues. The raw distributions show whether a small number of observations dominates the scale. Check the listed economy-years against source documentation before transforming or excluding them. Means and standard deviations should be interpreted alongside medians and IQRs.
+
+Negative inflation and negative growth are valid. Nonpositive GDP per capita or population would require investigation before logarithms are taken. Missing observations are retained in the EDA rather than replaced with zero.
+
+```{r}
+data.frame(variable = c("gdp_per_capita", "population"),
+  nonpositive = c(sum(wdi_eda$gdp_per_capita <= 0, na.rm = TRUE),
+                  sum(wdi_eda$population <= 0, na.rm = TRUE))) |> knitr::kable()
+```
+
+## Country examples
+
+```{r results='asis'}
+show_plot("outputs/case_growth.png")
+```
+
+These plots describe later economic patterns for the three previously discussed countries. They do not show their original crisis episodes or establish a relationship with conflict onset.
+
+## Hypotheses and proposed baseline models
+
+A statistical hypothesis is a testable statement about a population relationship or model parameter. Our main question is whether economic conditions improve predictions of internal armed conflict beginning in the following year.
+
+Let Y be one if a country has active internal or internationalized internal conflict in year t+1 after at least two consecutive inactive years ending in t. Eligible observations must have no active internal conflict in t or t−1. Y is zero for eligible observations without onset in t+1. Countries must be members of the defined state sample during the eligibility and outcome years. Country-years with uncertain coverage remain missing until verified.
+
+**Hypothesis 1.** Lower real GDP per capita growth in year t is associated with greater odds of onset in t+1. The null hypothesis is that the growth coefficient is zero. The directional alternative is that it is negative.
+
+**Hypothesis 2.** Adding economic variables improves predictions on later, held-out years relative to a model using population and conflict history. We will evaluate this using held-out log loss, Brier score, and precision–recall measures. Better fit on training observations alone does not establish predictive improvement.
+
+The proposed baseline logistic model is
+
+\[
+\operatorname{logit}(p_{i,t+1})=\beta_0+\beta_1\log(\mathrm{population}_{it})+\beta_2\mathrm{prior\_internal\_conflict}_{it}.
+\]
+
+The economic model adds log real GDP per capita and annual real GDP per capita growth. Inflation is an optional extension because missingness and extreme values may substantially affect the usable sample. A negative growth coefficient supports the direction of Hypothesis 1 within this specification. It does not establish causation.
+
+We will compare both models on the same observations, train using earlier years, and reserve later years for evaluation. A provisional split is training predictor years 1990–2013, validation 2014–2018, and final test 2019–2024. Any transformation or imputation will be learned from training data only. Statistical inference should account for repeated observations within countries, for example using country-clustered standard errors or a country-level bootstrap. Conflict rarity may require penalized logistic regression if separation occurs.
+
+Illustrative R formulas for the future merged dataset are shown below. These models are proposed, not fitted in this preliminary EDA.
+
+```{r eval=FALSE, echo=TRUE}
+baseline <- glm(onset_next_year ~ log_population + prior_internal_conflict,
+                data = train_common, family = binomial())
+economic <- glm(onset_next_year ~ log_population + prior_internal_conflict +
+                  log_gdp_per_capita + gdp_growth_pct,
+                data = train_common, family = binomial())
+```
+
+## Work needed before model fitting
+
+Create and audit a historical country-code and state-membership crosswalk between WDI economies and UCDP locations. Split records with multiple location codes where appropriate. Filter UCDP types 3 and 4 and collapse to one active-conflict indicator per country-year. Use the full historical UCDP records to construct prior conflict history. Add peaceful country-years only after confirming state membership and source coverage, then construct the onset outcome with the two-year inactivity rule. Missing GDP or inflation must never be interpreted as peace or zero growth.
+
+The supplied active-conflict records cannot by themselves measure the proportion of all country-years experiencing onset. Their absence becomes a zero only within a verified eligible country-year frame. Historical economic releases are revised and published with delays, so this design is a retrospective prediction exercise using current records.
+
+## Sources
+
+The supplied provenance log records the World Bank WDI indicator downloads and UCDP/PRIO v26.1 download. Consult the UCDP codebook before finalizing outcome construction.
+
+- [World Bank GDP per capita](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD)
+- [World Bank population](https://data.worldbank.org/indicator/SP.POP.TOTL)
+- [World Bank inflation](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG)
+- [UCDP downloads and codebooks](https://ucdp.uu.se/downloads/)

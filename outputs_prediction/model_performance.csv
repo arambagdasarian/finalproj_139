@@ -1,0 +1,4 @@
+"model","test_country_years","test_onsets","brier_score","log_loss"
+"Constant training rate",1530,24,0.0154623524948439,0.0813400296664457
+"Population and conflict history",1530,24,0.0151898641628819,0.0718241239521816
+"Add economic variables",1530,24,0.0145708265968884,0.063755674814604

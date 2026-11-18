@@ -1,0 +1,3 @@
+"file","source","version","md5"
+"data/ucdp_country_onset_25_1.csv","https://ucdp.uu.se/downloads/onset/ucdp-intrastate-country-onset-251.csv","25.1","749a0c9712da2517b9bcadf0752f2a25"
+"data/countrycode_reference.csv","https://cran.r-project.org/package=countrycode","1.9.0","cbc3759ee73961a1887fd99b48b0b156"
