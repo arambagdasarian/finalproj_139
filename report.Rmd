@@ -20,6 +20,18 @@ vdem   <- function(f) read.csv(file.path("outputs_vdem", f), check.names = FALSE
 
 fmt <- function(x) format(x, big.mark = ",", trim = TRUE)
 
+# Summary tables show the key statistics in plain numbers, so they fit on a
+# page. Minimum, maximum and percent missing are in the saved CSV files.
+fmt_stat <- function(x) formatC(x, format = "fg", digits = 4, big.mark = ",")
+stats_table <- function(df, caption) {
+  out <- data.frame(Variable = df$variable,
+                    Missing = fmt(df$n_missing), `Non-missing` = fmt(df$n_nonmissing),
+                    Mean = fmt_stat(df$mean), Median = fmt_stat(df$median),
+                    SD = fmt_stat(df$sd), IQR = fmt_stat(df$IQR),
+                    check.names = FALSE)
+  knitr::kable(out, align = c("l", rep("r", 6)), caption = caption)
+}
+
 sample_counts <- pred("sample_counts.csv")
 merge_counts  <- vdem("merge_counts.csv")
 onset_rates   <- graphs("onset_rates_with_intervals.csv")
@@ -76,8 +88,7 @@ GDP per capita is in constant 2015 US dollars, population is in persons, and gro
 
 ```{r}
 panel_cont <- vdem("panel_continuous_summary.csv")
-knitr::kable(panel_cont, digits = 3, format.args = list(big.mark = ","),
-             caption = "Final analysis panel: continuous variables")
+stats_table(panel_cont, "Final analysis panel: continuous variables")
 ```
 
 Population and inflation are strongly right-skewed. Population has a mean far above its median, and inflation has a median of about `r round(panel_cont$median[panel_cont$variable == "inflation_pct"], 1)` percent but a maximum above 20,000 percent. For these variables the median and IQR describe a typical country-year better than the mean and standard deviation. The V-Dem indices lie between 0 and 1 and have no missing values in the final panel.
@@ -85,9 +96,8 @@ Population and inflation are strongly right-skewed. Population has a mean far ab
 For comparison, the economic summary before restricting to the eligible panel covers all `r fmt(quality$total_economy_years)` economy-years from 1990 to 2024, after removing regional, income and lending-group aggregates.
 
 ```{r}
-knitr::kable(simple("continuous_summary.csv"), digits = 3,
-             format.args = list(big.mark = ","),
-             caption = "Economic variables, all economy-years 1990-2024")
+stats_table(simple("continuous_summary.csv"),
+            "Economic variables, all economy-years 1990-2024")
 ```
 
 ## Categorical variables
@@ -189,14 +199,18 @@ knitr::kable(history_counts, col.names = c("Step", "Country-years"),
 Of the `r fmt(hn[["With a World Bank economy match"]])` matched country-years, `r fmt(hn[["Fewer than 15 prior years of UCDP records"]])` have a shorter history and are dropped. They belong to newer states, such as the countries that emerged after 1991. After the other steps, `r fmt(hn[["Ready for the linear models (Hypotheses 1 and 1b)"]])` country-years in `r hn[["Countries ready for the linear models"]]` countries remain, and `r fmt(hn[["Ready rows with active internal conflict in year t"]])` of them have an active conflict in year *t*. The list of dropped countries is in `outputs_history/short_history_countries.csv`.
 
 ```{r}
-knitr::kable(history_summary, digits = 3, format.args = list(big.mark = ","),
-             caption = "Conflict history variables, all matched country-years 1990-2024")
+stats_table(history_summary,
+            "Conflict history variables, all matched country-years 1990-2024")
 ```
 
 Each window is a count of conflict years between 0 and 5, and most country-years have none. About `r round(history_levels$percent_of_nonmissing[history_levels$variable == "conflict_years_1_to_5" & history_levels$level == 0])` percent have no conflict year in *t*−1 through *t*−5, and about `r round(history_levels$percent_of_nonmissing[history_levels$variable == "conflict_years_1_to_5" & history_levels$level == 5])` percent have conflict in all five. The count at every level is in `outputs_history/window_levels.csv`.
 
 ```{r}
-knitr::kable(history_cor, digits = 2,
+cor_labels <- c("Current conflict", "Years 1-5 earlier", "Years 6-10 earlier",
+                "Years 11-15 earlier")
+cor_table <- history_cor[, -1]
+dimnames(cor_table) <- list(cor_labels, cor_labels)
+knitr::kable(cor_table, digits = 2,
              caption = "Correlations among current conflict and the three windows")
 ```
 
