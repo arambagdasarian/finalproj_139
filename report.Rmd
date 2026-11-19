@@ -1,7 +1,13 @@
 ---
 title: "Economic conditions and internal armed conflict"
 output:
-  html_document
+  pdf_document:
+    latex_engine: xelatex
+  html_document: default
+author:
+- "Zaid Al-Ississ"
+- "Kseniia Burdiuzha"
+- "Aram Bagdasarian"
 ---
 
 ```{r setup, include=FALSE}
