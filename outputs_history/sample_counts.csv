@@ -1,0 +1,11 @@
+"description","n"
+"UCDP country-years 1990-2024, after state-transition exclusions",6713
+"Without a World Bank economy match",75
+"With a World Bank economy match",6638
+"Fewer than 15 prior years of UCDP records",484
+"With a full 15-year conflict history",6154
+"Missing GDP growth, lagged GDP, or population",135
+"Missing V-Dem electoral democracy index",603
+"Ready for the linear models (Hypotheses 1 and 1b)",5416
+"Countries ready for the linear models",171
+"Ready rows with active internal conflict in year t",957

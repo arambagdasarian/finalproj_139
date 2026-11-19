@@ -1,0 +1,725 @@
+"country","country_code","year","onset_next_year","vdem_matched"
+"Bahamas, The","BHS",1990,0,FALSE
+"Bahamas, The","BHS",1991,0,FALSE
+"Bahamas, The","BHS",1992,0,FALSE
+"Bahamas, The","BHS",1993,0,FALSE
+"Bahamas, The","BHS",1994,0,FALSE
+"Bahamas, The","BHS",1995,0,FALSE
+"Bahamas, The","BHS",1996,0,FALSE
+"Bahamas, The","BHS",1997,0,FALSE
+"Bahamas, The","BHS",1998,0,FALSE
+"Bahamas, The","BHS",1999,0,FALSE
+"Bahamas, The","BHS",2000,0,FALSE
+"Bahamas, The","BHS",2001,0,FALSE
+"Bahamas, The","BHS",2002,0,FALSE
+"Bahamas, The","BHS",2003,0,FALSE
+"Bahamas, The","BHS",2004,0,FALSE
+"Bahamas, The","BHS",2005,0,FALSE
+"Bahamas, The","BHS",2006,0,FALSE
+"Bahamas, The","BHS",2007,0,FALSE
+"Bahamas, The","BHS",2008,0,FALSE
+"Bahamas, The","BHS",2009,0,FALSE
+"Bahamas, The","BHS",2010,0,FALSE
+"Bahamas, The","BHS",2011,0,FALSE
+"Bahamas, The","BHS",2012,0,FALSE
+"Bahamas, The","BHS",2013,0,FALSE
+"Bahamas, The","BHS",2014,0,FALSE
+"Bahamas, The","BHS",2015,0,FALSE
+"Bahamas, The","BHS",2016,0,FALSE
+"Bahamas, The","BHS",2017,0,FALSE
+"Bahamas, The","BHS",2018,0,FALSE
+"Bahamas, The","BHS",2019,0,FALSE
+"Bahamas, The","BHS",2020,0,FALSE
+"Bahamas, The","BHS",2021,0,FALSE
+"Bahamas, The","BHS",2022,0,FALSE
+"Bahamas, The","BHS",2023,0,FALSE
+"Dominica","DMA",1990,0,FALSE
+"Dominica","DMA",1991,0,FALSE
+"Dominica","DMA",1992,0,FALSE
+"Dominica","DMA",1993,0,FALSE
+"Dominica","DMA",1994,0,FALSE
+"Dominica","DMA",1995,0,FALSE
+"Dominica","DMA",1996,0,FALSE
+"Dominica","DMA",1997,0,FALSE
+"Dominica","DMA",1998,0,FALSE
+"Dominica","DMA",1999,0,FALSE
+"Dominica","DMA",2000,0,FALSE
+"Dominica","DMA",2001,0,FALSE
+"Dominica","DMA",2002,0,FALSE
+"Dominica","DMA",2003,0,FALSE
+"Dominica","DMA",2004,0,FALSE
+"Dominica","DMA",2005,0,FALSE
+"Dominica","DMA",2006,0,FALSE
+"Dominica","DMA",2007,0,FALSE
+"Dominica","DMA",2008,0,FALSE
+"Dominica","DMA",2009,0,FALSE
+"Dominica","DMA",2010,0,FALSE
+"Dominica","DMA",2011,0,FALSE
+"Dominica","DMA",2012,0,FALSE
+"Dominica","DMA",2013,0,FALSE
+"Dominica","DMA",2014,0,FALSE
+"Dominica","DMA",2015,0,FALSE
+"Dominica","DMA",2016,0,FALSE
+"Dominica","DMA",2017,0,FALSE
+"Dominica","DMA",2018,0,FALSE
+"Dominica","DMA",2019,0,FALSE
+"Dominica","DMA",2020,0,FALSE
+"Dominica","DMA",2021,0,FALSE
+"Dominica","DMA",2022,0,FALSE
+"Dominica","DMA",2023,0,FALSE
+"Grenada","GRD",1990,0,FALSE
+"Grenada","GRD",1991,0,FALSE
+"Grenada","GRD",1992,0,FALSE
+"Grenada","GRD",1993,0,FALSE
+"Grenada","GRD",1994,0,FALSE
+"Grenada","GRD",1995,0,FALSE
+"Grenada","GRD",1996,0,FALSE
+"Grenada","GRD",1997,0,FALSE
+"Grenada","GRD",1998,0,FALSE
+"Grenada","GRD",1999,0,FALSE
+"Grenada","GRD",2000,0,FALSE
+"Grenada","GRD",2001,0,FALSE
+"Grenada","GRD",2002,0,FALSE
+"Grenada","GRD",2003,0,FALSE
+"Grenada","GRD",2004,0,FALSE
+"Grenada","GRD",2005,0,FALSE
+"Grenada","GRD",2006,0,FALSE
+"Grenada","GRD",2007,0,FALSE
+"Grenada","GRD",2008,0,FALSE
+"Grenada","GRD",2009,0,FALSE
+"Grenada","GRD",2010,0,FALSE
+"Grenada","GRD",2011,0,FALSE
+"Grenada","GRD",2012,0,FALSE
+"Grenada","GRD",2013,0,FALSE
+"Grenada","GRD",2014,0,FALSE
+"Grenada","GRD",2015,0,FALSE
+"Grenada","GRD",2016,0,FALSE
+"Grenada","GRD",2017,0,FALSE
+"Grenada","GRD",2018,0,FALSE
+"Grenada","GRD",2019,0,FALSE
+"Grenada","GRD",2020,0,FALSE
+"Grenada","GRD",2021,0,FALSE
+"Grenada","GRD",2022,0,FALSE
+"Grenada","GRD",2023,0,FALSE
+"St. Lucia","LCA",1990,0,FALSE
+"St. Lucia","LCA",1991,0,FALSE
+"St. Lucia","LCA",1992,0,FALSE
+"St. Lucia","LCA",1993,0,FALSE
+"St. Lucia","LCA",1994,0,FALSE
+"St. Lucia","LCA",1995,0,FALSE
+"St. Lucia","LCA",1996,0,FALSE
+"St. Lucia","LCA",1997,0,FALSE
+"St. Lucia","LCA",1998,0,FALSE
+"St. Lucia","LCA",1999,0,FALSE
+"St. Lucia","LCA",2000,0,FALSE
+"St. Lucia","LCA",2001,0,FALSE
+"St. Lucia","LCA",2002,0,FALSE
+"St. Lucia","LCA",2003,0,FALSE
+"St. Lucia","LCA",2004,0,FALSE
+"St. Lucia","LCA",2005,0,FALSE
+"St. Lucia","LCA",2006,0,FALSE
+"St. Lucia","LCA",2007,0,FALSE
+"St. Lucia","LCA",2008,0,FALSE
+"St. Lucia","LCA",2009,0,FALSE
+"St. Lucia","LCA",2010,0,FALSE
+"St. Lucia","LCA",2011,0,FALSE
+"St. Lucia","LCA",2012,0,FALSE
+"St. Lucia","LCA",2013,0,FALSE
+"St. Lucia","LCA",2014,0,FALSE
+"St. Lucia","LCA",2015,0,FALSE
+"St. Lucia","LCA",2016,0,FALSE
+"St. Lucia","LCA",2017,0,FALSE
+"St. Lucia","LCA",2018,0,FALSE
+"St. Lucia","LCA",2019,0,FALSE
+"St. Lucia","LCA",2020,0,FALSE
+"St. Lucia","LCA",2021,0,FALSE
+"St. Lucia","LCA",2022,0,FALSE
+"St. Lucia","LCA",2023,0,FALSE
+"St. Vincent and the Grenadines","VCT",1990,0,FALSE
+"St. Vincent and the Grenadines","VCT",1991,0,FALSE
+"St. Vincent and the Grenadines","VCT",1992,0,FALSE
+"St. Vincent and the Grenadines","VCT",1993,0,FALSE
+"St. Vincent and the Grenadines","VCT",1994,0,FALSE
+"St. Vincent and the Grenadines","VCT",1995,0,FALSE
+"St. Vincent and the Grenadines","VCT",1996,0,FALSE
+"St. Vincent and the Grenadines","VCT",1997,0,FALSE
+"St. Vincent and the Grenadines","VCT",1998,0,FALSE
+"St. Vincent and the Grenadines","VCT",1999,0,FALSE
+"St. Vincent and the Grenadines","VCT",2000,0,FALSE
+"St. Vincent and the Grenadines","VCT",2001,0,FALSE
+"St. Vincent and the Grenadines","VCT",2002,0,FALSE
+"St. Vincent and the Grenadines","VCT",2003,0,FALSE
+"St. Vincent and the Grenadines","VCT",2004,0,FALSE
+"St. Vincent and the Grenadines","VCT",2005,0,FALSE
+"St. Vincent and the Grenadines","VCT",2006,0,FALSE
+"St. Vincent and the Grenadines","VCT",2007,0,FALSE
+"St. Vincent and the Grenadines","VCT",2008,0,FALSE
+"St. Vincent and the Grenadines","VCT",2009,0,FALSE
+"St. Vincent and the Grenadines","VCT",2010,0,FALSE
+"St. Vincent and the Grenadines","VCT",2011,0,FALSE
+"St. Vincent and the Grenadines","VCT",2012,0,FALSE
+"St. Vincent and the Grenadines","VCT",2013,0,FALSE
+"St. Vincent and the Grenadines","VCT",2014,0,FALSE
+"St. Vincent and the Grenadines","VCT",2015,0,FALSE
+"St. Vincent and the Grenadines","VCT",2016,0,FALSE
+"St. Vincent and the Grenadines","VCT",2017,0,FALSE
+"St. Vincent and the Grenadines","VCT",2018,0,FALSE
+"St. Vincent and the Grenadines","VCT",2019,0,FALSE
+"St. Vincent and the Grenadines","VCT",2020,0,FALSE
+"St. Vincent and the Grenadines","VCT",2021,0,FALSE
+"St. Vincent and the Grenadines","VCT",2022,0,FALSE
+"St. Vincent and the Grenadines","VCT",2023,0,FALSE
+"Antigua and Barbuda","ATG",1990,0,FALSE
+"Antigua and Barbuda","ATG",1991,0,FALSE
+"Antigua and Barbuda","ATG",1992,0,FALSE
+"Antigua and Barbuda","ATG",1993,0,FALSE
+"Antigua and Barbuda","ATG",1994,0,FALSE
+"Antigua and Barbuda","ATG",1995,0,FALSE
+"Antigua and Barbuda","ATG",1996,0,FALSE
+"Antigua and Barbuda","ATG",1997,0,FALSE
+"Antigua and Barbuda","ATG",1998,0,FALSE
+"Antigua and Barbuda","ATG",1999,0,FALSE
+"Antigua and Barbuda","ATG",2000,0,FALSE
+"Antigua and Barbuda","ATG",2001,0,FALSE
+"Antigua and Barbuda","ATG",2002,0,FALSE
+"Antigua and Barbuda","ATG",2003,0,FALSE
+"Antigua and Barbuda","ATG",2004,0,FALSE
+"Antigua and Barbuda","ATG",2005,0,FALSE
+"Antigua and Barbuda","ATG",2006,0,FALSE
+"Antigua and Barbuda","ATG",2007,0,FALSE
+"Antigua and Barbuda","ATG",2008,0,FALSE
+"Antigua and Barbuda","ATG",2009,0,FALSE
+"Antigua and Barbuda","ATG",2010,0,FALSE
+"Antigua and Barbuda","ATG",2011,0,FALSE
+"Antigua and Barbuda","ATG",2012,0,FALSE
+"Antigua and Barbuda","ATG",2013,0,FALSE
+"Antigua and Barbuda","ATG",2014,0,FALSE
+"Antigua and Barbuda","ATG",2015,0,FALSE
+"Antigua and Barbuda","ATG",2016,0,FALSE
+"Antigua and Barbuda","ATG",2017,0,FALSE
+"Antigua and Barbuda","ATG",2018,0,FALSE
+"Antigua and Barbuda","ATG",2019,0,FALSE
+"Antigua and Barbuda","ATG",2020,0,FALSE
+"Antigua and Barbuda","ATG",2021,0,FALSE
+"Antigua and Barbuda","ATG",2022,0,FALSE
+"Antigua and Barbuda","ATG",2023,0,FALSE
+"St. Kitts and Nevis","KNA",1990,0,FALSE
+"St. Kitts and Nevis","KNA",1991,0,FALSE
+"St. Kitts and Nevis","KNA",1992,0,FALSE
+"St. Kitts and Nevis","KNA",1993,0,FALSE
+"St. Kitts and Nevis","KNA",1994,0,FALSE
+"St. Kitts and Nevis","KNA",1995,0,FALSE
+"St. Kitts and Nevis","KNA",1996,0,FALSE
+"St. Kitts and Nevis","KNA",1997,0,FALSE
+"St. Kitts and Nevis","KNA",1998,0,FALSE
+"St. Kitts and Nevis","KNA",1999,0,FALSE
+"St. Kitts and Nevis","KNA",2000,0,FALSE
+"St. Kitts and Nevis","KNA",2001,0,FALSE
+"St. Kitts and Nevis","KNA",2002,0,FALSE
+"St. Kitts and Nevis","KNA",2003,0,FALSE
+"St. Kitts and Nevis","KNA",2004,0,FALSE
+"St. Kitts and Nevis","KNA",2005,0,FALSE
+"St. Kitts and Nevis","KNA",2006,0,FALSE
+"St. Kitts and Nevis","KNA",2007,0,FALSE
+"St. Kitts and Nevis","KNA",2008,0,FALSE
+"St. Kitts and Nevis","KNA",2009,0,FALSE
+"St. Kitts and Nevis","KNA",2010,0,FALSE
+"St. Kitts and Nevis","KNA",2011,0,FALSE
+"St. Kitts and Nevis","KNA",2012,0,FALSE
+"St. Kitts and Nevis","KNA",2013,0,FALSE
+"St. Kitts and Nevis","KNA",2014,0,FALSE
+"St. Kitts and Nevis","KNA",2015,0,FALSE
+"St. Kitts and Nevis","KNA",2016,0,FALSE
+"St. Kitts and Nevis","KNA",2017,0,FALSE
+"St. Kitts and Nevis","KNA",2018,0,FALSE
+"St. Kitts and Nevis","KNA",2019,0,FALSE
+"St. Kitts and Nevis","KNA",2020,0,FALSE
+"St. Kitts and Nevis","KNA",2021,0,FALSE
+"St. Kitts and Nevis","KNA",2022,0,FALSE
+"St. Kitts and Nevis","KNA",2023,0,FALSE
+"Belize","BLZ",1990,0,FALSE
+"Belize","BLZ",1991,0,FALSE
+"Belize","BLZ",1992,0,FALSE
+"Belize","BLZ",1993,0,FALSE
+"Belize","BLZ",1994,0,FALSE
+"Belize","BLZ",1995,0,FALSE
+"Belize","BLZ",1996,0,FALSE
+"Belize","BLZ",1997,0,FALSE
+"Belize","BLZ",1998,0,FALSE
+"Belize","BLZ",1999,0,FALSE
+"Belize","BLZ",2000,0,FALSE
+"Belize","BLZ",2001,0,FALSE
+"Belize","BLZ",2002,0,FALSE
+"Belize","BLZ",2003,0,FALSE
+"Belize","BLZ",2004,0,FALSE
+"Belize","BLZ",2005,0,FALSE
+"Belize","BLZ",2006,0,FALSE
+"Belize","BLZ",2007,0,FALSE
+"Belize","BLZ",2008,0,FALSE
+"Belize","BLZ",2009,0,FALSE
+"Belize","BLZ",2010,0,FALSE
+"Belize","BLZ",2011,0,FALSE
+"Belize","BLZ",2012,0,FALSE
+"Belize","BLZ",2013,0,FALSE
+"Belize","BLZ",2014,0,FALSE
+"Belize","BLZ",2015,0,FALSE
+"Belize","BLZ",2016,0,FALSE
+"Belize","BLZ",2017,0,FALSE
+"Belize","BLZ",2018,0,FALSE
+"Belize","BLZ",2019,0,FALSE
+"Belize","BLZ",2020,0,FALSE
+"Belize","BLZ",2021,0,FALSE
+"Belize","BLZ",2022,0,FALSE
+"Belize","BLZ",2023,0,FALSE
+"Monaco","MCO",1990,0,FALSE
+"Monaco","MCO",1991,0,FALSE
+"Monaco","MCO",1992,0,FALSE
+"Monaco","MCO",1993,0,FALSE
+"Monaco","MCO",1994,0,FALSE
+"Monaco","MCO",1995,0,FALSE
+"Monaco","MCO",1996,0,FALSE
+"Monaco","MCO",1997,0,FALSE
+"Monaco","MCO",1998,0,FALSE
+"Monaco","MCO",1999,0,FALSE
+"Monaco","MCO",2000,0,FALSE
+"Monaco","MCO",2001,0,FALSE
+"Monaco","MCO",2002,0,FALSE
+"Monaco","MCO",2003,0,FALSE
+"Monaco","MCO",2004,0,FALSE
+"Monaco","MCO",2005,0,FALSE
+"Monaco","MCO",2006,0,FALSE
+"Monaco","MCO",2007,0,FALSE
+"Monaco","MCO",2008,0,FALSE
+"Monaco","MCO",2009,0,FALSE
+"Monaco","MCO",2010,0,FALSE
+"Monaco","MCO",2011,0,FALSE
+"Monaco","MCO",2012,0,FALSE
+"Monaco","MCO",2013,0,FALSE
+"Monaco","MCO",2014,0,FALSE
+"Monaco","MCO",2015,0,FALSE
+"Monaco","MCO",2016,0,FALSE
+"Monaco","MCO",2017,0,FALSE
+"Monaco","MCO",2018,0,FALSE
+"Monaco","MCO",2019,0,FALSE
+"Monaco","MCO",2020,0,FALSE
+"Monaco","MCO",2021,0,FALSE
+"Monaco","MCO",2022,0,FALSE
+"Monaco","MCO",2023,0,FALSE
+"Liechtenstein","LIE",1990,0,FALSE
+"Liechtenstein","LIE",1991,0,FALSE
+"Liechtenstein","LIE",1992,0,FALSE
+"Liechtenstein","LIE",1993,0,FALSE
+"Liechtenstein","LIE",1994,0,FALSE
+"Liechtenstein","LIE",1995,0,FALSE
+"Liechtenstein","LIE",1996,0,FALSE
+"Liechtenstein","LIE",1997,0,FALSE
+"Liechtenstein","LIE",1998,0,FALSE
+"Liechtenstein","LIE",1999,0,FALSE
+"Liechtenstein","LIE",2000,0,FALSE
+"Liechtenstein","LIE",2001,0,FALSE
+"Liechtenstein","LIE",2002,0,FALSE
+"Liechtenstein","LIE",2003,0,FALSE
+"Liechtenstein","LIE",2004,0,FALSE
+"Liechtenstein","LIE",2005,0,FALSE
+"Liechtenstein","LIE",2006,0,FALSE
+"Liechtenstein","LIE",2007,0,FALSE
+"Liechtenstein","LIE",2008,0,FALSE
+"Liechtenstein","LIE",2009,0,FALSE
+"Liechtenstein","LIE",2010,0,FALSE
+"Liechtenstein","LIE",2011,0,FALSE
+"Liechtenstein","LIE",2012,0,FALSE
+"Liechtenstein","LIE",2013,0,FALSE
+"Liechtenstein","LIE",2014,0,FALSE
+"Liechtenstein","LIE",2015,0,FALSE
+"Liechtenstein","LIE",2016,0,FALSE
+"Liechtenstein","LIE",2017,0,FALSE
+"Liechtenstein","LIE",2018,0,FALSE
+"Liechtenstein","LIE",2019,0,FALSE
+"Liechtenstein","LIE",2020,0,FALSE
+"Liechtenstein","LIE",2021,0,FALSE
+"Liechtenstein","LIE",2022,0,FALSE
+"Liechtenstein","LIE",2023,0,FALSE
+"Andorra","AND",1990,0,FALSE
+"Andorra","AND",1991,0,FALSE
+"Andorra","AND",1992,0,FALSE
+"Andorra","AND",1993,0,FALSE
+"Andorra","AND",1994,0,FALSE
+"Andorra","AND",1995,0,FALSE
+"Andorra","AND",1996,0,FALSE
+"Andorra","AND",1997,0,FALSE
+"Andorra","AND",1998,0,FALSE
+"Andorra","AND",1999,0,FALSE
+"Andorra","AND",2000,0,FALSE
+"Andorra","AND",2001,0,FALSE
+"Andorra","AND",2002,0,FALSE
+"Andorra","AND",2003,0,FALSE
+"Andorra","AND",2004,0,FALSE
+"Andorra","AND",2005,0,FALSE
+"Andorra","AND",2006,0,FALSE
+"Andorra","AND",2007,0,FALSE
+"Andorra","AND",2008,0,FALSE
+"Andorra","AND",2009,0,FALSE
+"Andorra","AND",2010,0,FALSE
+"Andorra","AND",2011,0,FALSE
+"Andorra","AND",2012,0,FALSE
+"Andorra","AND",2013,0,FALSE
+"Andorra","AND",2014,0,FALSE
+"Andorra","AND",2015,0,FALSE
+"Andorra","AND",2016,0,FALSE
+"Andorra","AND",2017,0,FALSE
+"Andorra","AND",2018,0,FALSE
+"Andorra","AND",2019,0,FALSE
+"Andorra","AND",2020,0,FALSE
+"Andorra","AND",2021,0,FALSE
+"Andorra","AND",2022,0,FALSE
+"Andorra","AND",2023,0,FALSE
+"San Marino","SMR",1990,0,FALSE
+"San Marino","SMR",1991,0,FALSE
+"San Marino","SMR",1992,0,FALSE
+"San Marino","SMR",1993,0,FALSE
+"San Marino","SMR",1994,0,FALSE
+"San Marino","SMR",1995,0,FALSE
+"San Marino","SMR",1996,0,FALSE
+"San Marino","SMR",1997,0,FALSE
+"San Marino","SMR",1998,0,FALSE
+"San Marino","SMR",1999,0,FALSE
+"San Marino","SMR",2000,0,FALSE
+"San Marino","SMR",2001,0,FALSE
+"San Marino","SMR",2002,0,FALSE
+"San Marino","SMR",2003,0,FALSE
+"San Marino","SMR",2004,0,FALSE
+"San Marino","SMR",2005,0,FALSE
+"San Marino","SMR",2006,0,FALSE
+"San Marino","SMR",2007,0,FALSE
+"San Marino","SMR",2008,0,FALSE
+"San Marino","SMR",2009,0,FALSE
+"San Marino","SMR",2010,0,FALSE
+"San Marino","SMR",2011,0,FALSE
+"San Marino","SMR",2012,0,FALSE
+"San Marino","SMR",2013,0,FALSE
+"San Marino","SMR",2014,0,FALSE
+"San Marino","SMR",2015,0,FALSE
+"San Marino","SMR",2016,0,FALSE
+"San Marino","SMR",2017,0,FALSE
+"San Marino","SMR",2018,0,FALSE
+"San Marino","SMR",2019,0,FALSE
+"San Marino","SMR",2020,0,FALSE
+"San Marino","SMR",2021,0,FALSE
+"San Marino","SMR",2022,0,FALSE
+"San Marino","SMR",2023,0,FALSE
+"Bahrain","BHR",1990,0,TRUE
+"Bahrain","BHR",1991,0,TRUE
+"Bahrain","BHR",1992,0,TRUE
+"Bahrain","BHR",1993,0,TRUE
+"Bahrain","BHR",1994,0,TRUE
+"Bahrain","BHR",1995,0,TRUE
+"Bahrain","BHR",1996,0,TRUE
+"Bahrain","BHR",1997,0,TRUE
+"Bahrain","BHR",1998,0,TRUE
+"Bahrain","BHR",1999,0,TRUE
+"Bahrain","BHR",2000,0,TRUE
+"Bahrain","BHR",2001,0,TRUE
+"Bahrain","BHR",2002,0,TRUE
+"Bahrain","BHR",2003,0,TRUE
+"Bahrain","BHR",2004,0,TRUE
+"Brunei Darussalam","BRN",1990,0,FALSE
+"Brunei Darussalam","BRN",1991,0,FALSE
+"Brunei Darussalam","BRN",1992,0,FALSE
+"Brunei Darussalam","BRN",1993,0,FALSE
+"Brunei Darussalam","BRN",1994,0,FALSE
+"Brunei Darussalam","BRN",1995,0,FALSE
+"Brunei Darussalam","BRN",1996,0,FALSE
+"Brunei Darussalam","BRN",1997,0,FALSE
+"Brunei Darussalam","BRN",1998,0,FALSE
+"Brunei Darussalam","BRN",1999,0,FALSE
+"Brunei Darussalam","BRN",2000,0,FALSE
+"Brunei Darussalam","BRN",2001,0,FALSE
+"Brunei Darussalam","BRN",2002,0,FALSE
+"Brunei Darussalam","BRN",2003,0,FALSE
+"Brunei Darussalam","BRN",2004,0,FALSE
+"Brunei Darussalam","BRN",2005,0,FALSE
+"Brunei Darussalam","BRN",2006,0,FALSE
+"Brunei Darussalam","BRN",2007,0,FALSE
+"Brunei Darussalam","BRN",2008,0,FALSE
+"Brunei Darussalam","BRN",2009,0,FALSE
+"Brunei Darussalam","BRN",2010,0,FALSE
+"Brunei Darussalam","BRN",2011,0,FALSE
+"Brunei Darussalam","BRN",2012,0,FALSE
+"Brunei Darussalam","BRN",2013,0,FALSE
+"Brunei Darussalam","BRN",2014,0,FALSE
+"Brunei Darussalam","BRN",2015,0,FALSE
+"Brunei Darussalam","BRN",2016,0,FALSE
+"Brunei Darussalam","BRN",2017,0,FALSE
+"Brunei Darussalam","BRN",2018,0,FALSE
+"Brunei Darussalam","BRN",2019,0,FALSE
+"Brunei Darussalam","BRN",2020,0,FALSE
+"Brunei Darussalam","BRN",2021,0,FALSE
+"Brunei Darussalam","BRN",2022,0,FALSE
+"Brunei Darussalam","BRN",2023,0,FALSE
+"Kiribati","KIR",1990,0,FALSE
+"Kiribati","KIR",1991,0,FALSE
+"Kiribati","KIR",1992,0,FALSE
+"Kiribati","KIR",1993,0,FALSE
+"Kiribati","KIR",1994,0,FALSE
+"Kiribati","KIR",1995,0,FALSE
+"Kiribati","KIR",1996,0,FALSE
+"Kiribati","KIR",1997,0,FALSE
+"Kiribati","KIR",1998,0,FALSE
+"Kiribati","KIR",1999,0,FALSE
+"Kiribati","KIR",2000,0,FALSE
+"Kiribati","KIR",2001,0,FALSE
+"Kiribati","KIR",2002,0,FALSE
+"Kiribati","KIR",2003,0,FALSE
+"Kiribati","KIR",2004,0,FALSE
+"Kiribati","KIR",2005,0,FALSE
+"Kiribati","KIR",2006,0,FALSE
+"Kiribati","KIR",2007,0,FALSE
+"Kiribati","KIR",2008,0,FALSE
+"Kiribati","KIR",2009,0,FALSE
+"Kiribati","KIR",2010,0,FALSE
+"Kiribati","KIR",2011,0,FALSE
+"Kiribati","KIR",2012,0,FALSE
+"Kiribati","KIR",2013,0,FALSE
+"Kiribati","KIR",2014,0,FALSE
+"Kiribati","KIR",2015,0,FALSE
+"Kiribati","KIR",2016,0,FALSE
+"Kiribati","KIR",2017,0,FALSE
+"Kiribati","KIR",2018,0,FALSE
+"Kiribati","KIR",2019,0,FALSE
+"Kiribati","KIR",2020,0,FALSE
+"Kiribati","KIR",2021,0,FALSE
+"Kiribati","KIR",2022,0,FALSE
+"Kiribati","KIR",2023,0,FALSE
+"Naoero","NRU",1990,0,FALSE
+"Naoero","NRU",1991,0,FALSE
+"Naoero","NRU",1992,0,FALSE
+"Naoero","NRU",1993,0,FALSE
+"Naoero","NRU",1994,0,FALSE
+"Naoero","NRU",1995,0,FALSE
+"Naoero","NRU",1996,0,FALSE
+"Naoero","NRU",1997,0,FALSE
+"Naoero","NRU",1998,0,FALSE
+"Naoero","NRU",1999,0,FALSE
+"Naoero","NRU",2000,0,FALSE
+"Naoero","NRU",2001,0,FALSE
+"Naoero","NRU",2002,0,FALSE
+"Naoero","NRU",2003,0,FALSE
+"Naoero","NRU",2004,0,FALSE
+"Naoero","NRU",2005,0,FALSE
+"Naoero","NRU",2006,0,FALSE
+"Naoero","NRU",2007,0,FALSE
+"Naoero","NRU",2008,0,FALSE
+"Naoero","NRU",2009,0,FALSE
+"Naoero","NRU",2010,0,FALSE
+"Naoero","NRU",2011,0,FALSE
+"Naoero","NRU",2012,0,FALSE
+"Naoero","NRU",2013,0,FALSE
+"Naoero","NRU",2014,0,FALSE
+"Naoero","NRU",2015,0,FALSE
+"Naoero","NRU",2016,0,FALSE
+"Naoero","NRU",2017,0,FALSE
+"Naoero","NRU",2018,0,FALSE
+"Naoero","NRU",2019,0,FALSE
+"Naoero","NRU",2020,0,FALSE
+"Naoero","NRU",2021,0,FALSE
+"Naoero","NRU",2022,0,FALSE
+"Naoero","NRU",2023,0,FALSE
+"Tonga","TON",1990,0,FALSE
+"Tonga","TON",1991,0,FALSE
+"Tonga","TON",1992,0,FALSE
+"Tonga","TON",1993,0,FALSE
+"Tonga","TON",1994,0,FALSE
+"Tonga","TON",1995,0,FALSE
+"Tonga","TON",1996,0,FALSE
+"Tonga","TON",1997,0,FALSE
+"Tonga","TON",1998,0,FALSE
+"Tonga","TON",1999,0,FALSE
+"Tonga","TON",2000,0,FALSE
+"Tonga","TON",2001,0,FALSE
+"Tonga","TON",2002,0,FALSE
+"Tonga","TON",2003,0,FALSE
+"Tonga","TON",2004,0,FALSE
+"Tonga","TON",2005,0,FALSE
+"Tonga","TON",2006,0,FALSE
+"Tonga","TON",2007,0,FALSE
+"Tonga","TON",2008,0,FALSE
+"Tonga","TON",2009,0,FALSE
+"Tonga","TON",2010,0,FALSE
+"Tonga","TON",2011,0,FALSE
+"Tonga","TON",2012,0,FALSE
+"Tonga","TON",2013,0,FALSE
+"Tonga","TON",2014,0,FALSE
+"Tonga","TON",2015,0,FALSE
+"Tonga","TON",2016,0,FALSE
+"Tonga","TON",2017,0,FALSE
+"Tonga","TON",2018,0,FALSE
+"Tonga","TON",2019,0,FALSE
+"Tonga","TON",2020,0,FALSE
+"Tonga","TON",2021,0,FALSE
+"Tonga","TON",2022,0,FALSE
+"Tonga","TON",2023,0,FALSE
+"Tuvalu","TUV",1990,0,FALSE
+"Tuvalu","TUV",1991,0,FALSE
+"Tuvalu","TUV",1992,0,FALSE
+"Tuvalu","TUV",1993,0,FALSE
+"Tuvalu","TUV",1994,0,FALSE
+"Tuvalu","TUV",1995,0,FALSE
+"Tuvalu","TUV",1996,0,FALSE
+"Tuvalu","TUV",1997,0,FALSE
+"Tuvalu","TUV",1998,0,FALSE
+"Tuvalu","TUV",1999,0,FALSE
+"Tuvalu","TUV",2000,0,FALSE
+"Tuvalu","TUV",2001,0,FALSE
+"Tuvalu","TUV",2002,0,FALSE
+"Tuvalu","TUV",2003,0,FALSE
+"Tuvalu","TUV",2004,0,FALSE
+"Tuvalu","TUV",2005,0,FALSE
+"Tuvalu","TUV",2006,0,FALSE
+"Tuvalu","TUV",2007,0,FALSE
+"Tuvalu","TUV",2008,0,FALSE
+"Tuvalu","TUV",2009,0,FALSE
+"Tuvalu","TUV",2010,0,FALSE
+"Tuvalu","TUV",2011,0,FALSE
+"Tuvalu","TUV",2012,0,FALSE
+"Tuvalu","TUV",2013,0,FALSE
+"Tuvalu","TUV",2014,0,FALSE
+"Tuvalu","TUV",2015,0,FALSE
+"Tuvalu","TUV",2016,0,FALSE
+"Tuvalu","TUV",2017,0,FALSE
+"Tuvalu","TUV",2018,0,FALSE
+"Tuvalu","TUV",2019,0,FALSE
+"Tuvalu","TUV",2020,0,FALSE
+"Tuvalu","TUV",2021,0,FALSE
+"Tuvalu","TUV",2022,0,FALSE
+"Tuvalu","TUV",2023,0,FALSE
+"Marshall Islands","MHL",1990,0,FALSE
+"Marshall Islands","MHL",1991,0,FALSE
+"Marshall Islands","MHL",1992,0,FALSE
+"Marshall Islands","MHL",1993,0,FALSE
+"Marshall Islands","MHL",1994,0,FALSE
+"Marshall Islands","MHL",1995,0,FALSE
+"Marshall Islands","MHL",1996,0,FALSE
+"Marshall Islands","MHL",1997,0,FALSE
+"Marshall Islands","MHL",1998,0,FALSE
+"Marshall Islands","MHL",1999,0,FALSE
+"Marshall Islands","MHL",2000,0,FALSE
+"Marshall Islands","MHL",2001,0,FALSE
+"Marshall Islands","MHL",2002,0,FALSE
+"Marshall Islands","MHL",2003,0,FALSE
+"Marshall Islands","MHL",2004,0,FALSE
+"Marshall Islands","MHL",2005,0,FALSE
+"Marshall Islands","MHL",2006,0,FALSE
+"Marshall Islands","MHL",2007,0,FALSE
+"Marshall Islands","MHL",2008,0,FALSE
+"Marshall Islands","MHL",2009,0,FALSE
+"Marshall Islands","MHL",2010,0,FALSE
+"Marshall Islands","MHL",2011,0,FALSE
+"Marshall Islands","MHL",2012,0,FALSE
+"Marshall Islands","MHL",2013,0,FALSE
+"Marshall Islands","MHL",2014,0,FALSE
+"Marshall Islands","MHL",2015,0,FALSE
+"Marshall Islands","MHL",2016,0,FALSE
+"Marshall Islands","MHL",2017,0,FALSE
+"Marshall Islands","MHL",2018,0,FALSE
+"Marshall Islands","MHL",2019,0,FALSE
+"Marshall Islands","MHL",2020,0,FALSE
+"Marshall Islands","MHL",2021,0,FALSE
+"Marshall Islands","MHL",2022,0,FALSE
+"Marshall Islands","MHL",2023,0,FALSE
+"Palau","PLW",1995,0,FALSE
+"Palau","PLW",1996,0,FALSE
+"Palau","PLW",1997,0,FALSE
+"Palau","PLW",1998,0,FALSE
+"Palau","PLW",1999,0,FALSE
+"Palau","PLW",2000,0,FALSE
+"Palau","PLW",2001,0,FALSE
+"Palau","PLW",2002,0,FALSE
+"Palau","PLW",2003,0,FALSE
+"Palau","PLW",2004,0,FALSE
+"Palau","PLW",2005,0,FALSE
+"Palau","PLW",2006,0,FALSE
+"Palau","PLW",2007,0,FALSE
+"Palau","PLW",2008,0,FALSE
+"Palau","PLW",2009,0,FALSE
+"Palau","PLW",2010,0,FALSE
+"Palau","PLW",2011,0,FALSE
+"Palau","PLW",2012,0,FALSE
+"Palau","PLW",2013,0,FALSE
+"Palau","PLW",2014,0,FALSE
+"Palau","PLW",2015,0,FALSE
+"Palau","PLW",2016,0,FALSE
+"Palau","PLW",2017,0,FALSE
+"Palau","PLW",2018,0,FALSE
+"Palau","PLW",2019,0,FALSE
+"Palau","PLW",2020,0,FALSE
+"Palau","PLW",2021,0,FALSE
+"Palau","PLW",2022,0,FALSE
+"Palau","PLW",2023,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1990,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1991,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1992,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1993,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1994,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1995,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1996,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1997,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1998,0,FALSE
+"Micronesia, Fed. Sts.","FSM",1999,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2000,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2001,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2002,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2003,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2004,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2005,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2006,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2007,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2008,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2009,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2010,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2011,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2012,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2013,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2014,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2015,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2016,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2017,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2018,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2019,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2020,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2021,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2022,0,FALSE
+"Micronesia, Fed. Sts.","FSM",2023,0,FALSE
+"Samoa","WSM",1990,0,FALSE
+"Samoa","WSM",1991,0,FALSE
+"Samoa","WSM",1992,0,FALSE
+"Samoa","WSM",1993,0,FALSE
+"Samoa","WSM",1994,0,FALSE
+"Samoa","WSM",1995,0,FALSE
+"Samoa","WSM",1996,0,FALSE
+"Samoa","WSM",1997,0,FALSE
+"Samoa","WSM",1998,0,FALSE
+"Samoa","WSM",1999,0,FALSE
+"Samoa","WSM",2000,0,FALSE
+"Samoa","WSM",2001,0,FALSE
+"Samoa","WSM",2002,0,FALSE
+"Samoa","WSM",2003,0,FALSE
+"Samoa","WSM",2004,0,FALSE
+"Samoa","WSM",2005,0,FALSE
+"Samoa","WSM",2006,0,FALSE
+"Samoa","WSM",2007,0,FALSE
+"Samoa","WSM",2008,0,FALSE
+"Samoa","WSM",2009,0,FALSE
+"Samoa","WSM",2010,0,FALSE
+"Samoa","WSM",2011,0,FALSE
+"Samoa","WSM",2012,0,FALSE
+"Samoa","WSM",2013,0,FALSE
+"Samoa","WSM",2014,0,FALSE
+"Samoa","WSM",2015,0,FALSE
+"Samoa","WSM",2016,0,FALSE
+"Samoa","WSM",2017,0,FALSE
+"Samoa","WSM",2018,0,FALSE
+"Samoa","WSM",2019,0,FALSE
+"Samoa","WSM",2020,0,FALSE
+"Samoa","WSM",2021,0,FALSE
+"Samoa","WSM",2022,0,FALSE
+"Samoa","WSM",2023,0,FALSE

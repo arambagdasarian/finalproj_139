@@ -1,0 +1,43 @@
+"country_code","country","first_year","last_year","country_years_lost"
+"ARM","Armenia",1991,2005,15
+"AZE","Azerbaijan",1991,2005,15
+"BIH","Bosnia and Herzegovina",1992,2006,15
+"BLR","Belarus",1991,2005,15
+"CZE","Czechia",1993,2007,15
+"ERI","Eritrea",1993,2007,15
+"EST","Estonia",1991,2005,15
+"GEO","Georgia",1991,2005,15
+"HRV","Croatia",1992,2006,15
+"KAZ","Kazakhstan",1991,2005,15
+"KGZ","Kyrgyz Republic",1991,2005,15
+"LTU","Lithuania",1991,2005,15
+"LVA","Latvia",1991,2005,15
+"MDA","Moldova",1991,2005,15
+"MKD","North Macedonia",1991,2005,15
+"MNE","Montenegro",2006,2020,15
+"NAM","Namibia",1990,2004,15
+"PLW","Palau",1994,2008,15
+"SVK","Slovak Republic",1993,2007,15
+"SVN","Slovenia",1992,2006,15
+"TJK","Tajikistan",1991,2005,15
+"TKM","Turkmenistan",1991,2005,15
+"TLS","Timor-Leste",2002,2016,15
+"UKR","Ukraine",1991,2005,15
+"UZB","Uzbekistan",1991,2005,15
+"XKX","Kosovo",2008,2022,15
+"SSD","South Sudan",2011,2024,14
+"FSM","Micronesia, Fed. Sts.",1990,2000,11
+"MHL","Marshall Islands",1990,2000,11
+"BRN","Brunei Darussalam",1990,1998,9
+"KNA","St. Kitts and Nevis",1990,1997,8
+"ATG","Antigua and Barbuda",1990,1995,6
+"BLZ","Belize",1990,1995,6
+"VUT","Vanuatu",1990,1994,5
+"KIR","Kiribati",1990,1993,4
+"LCA","St. Lucia",1990,1993,4
+"VCT","St. Vincent and the Grenadines",1990,1993,4
+"DMA","Dominica",1990,1992,3
+"SLB","Solomon Islands",1990,1992,3
+"TUV","Tuvalu",1990,1992,3
+"DJI","Djibouti",1990,1991,2
+"SYC","Seychelles",1990,1990,1

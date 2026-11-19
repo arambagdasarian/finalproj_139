@@ -1,0 +1,5 @@
+"variable","active_internal","conflict_years_1_to_5","conflict_years_6_to_10","conflict_years_11_to_15"
+"active_internal",1,0.804,0.639,0.525
+"conflict_years_1_to_5",0.804,1,0.809,0.656
+"conflict_years_6_to_10",0.639,0.809,1,0.807
+"conflict_years_11_to_15",0.525,0.656,0.807,1

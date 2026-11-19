@@ -1,0 +1,11 @@
+"variable","level","n_at_level","n_missing","n_nonmissing","percent_of_nonmissing"
+"downturn","Decline",1089,65,4477,24.3243243243243
+"downturn","No decline",3388,65,4477,75.6756756756757
+"next_year_onset","No onset",4442,0,4542,97.7983267283135
+"next_year_onset","Onset",100,0,4542,2.20167327168648
+"prior_internal_conflict","No prior conflict",2442,0,4542,53.7648612945839
+"prior_internal_conflict","Prior conflict",2100,0,4542,46.2351387054161
+"regime_type","Closed autocracy",687,0,4542,15.1254953764861
+"regime_type","Electoral autocracy",1243,0,4542,27.366798767063
+"regime_type","Electoral democracy",1406,0,4542,30.9555261999119
+"regime_type","Liberal democracy",1206,0,4542,26.552179656539
