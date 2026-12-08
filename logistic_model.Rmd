@@ -1,0 +1,105 @@
+---
+title: "logistic_model"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r, include=FALSE}
+source("conflict_prediction.R")
+source("improve_graphs.R")
+```
+
+
+```{r}
+dim(panel)
+head(panel)
+
+dim(model_data)
+head(model_data)
+```
+
+```{r}
+library(car)
+library(lme4)
+```
+
+
+```{r}
+full_model <- glm(onset_next_year ~ log_population + prior_internal_conflict +
+              log_gdp_per_capita + gdp_growth_pct,
+            data = model_data, family = binomial())
+
+summary(full_model)
+```
+
+```{r, warning=FALSE}
+# 1. Linearity in the log-odds
+residualPlots(full_model)       # check the test table, small p value means straight line fits poorly
+
+# 2. Multicollinearity
+vif(full_model)                 # values above ~5 are a concern
+
+# 3. Influential rows
+plot(full_model, which = 4)     # Cook's distance, consider removing row 3731 (Iraq 2003)
+
+model_data_clean <- model_data[-3731,]
+lm1 <- glm(onset_next_year ~ log_population + prior_internal_conflict +
+              log_gdp_per_capita + gdp_growth_pct,
+            data = model_data_clean, family = binomial())
+summary(lm1)
+```
+
+
+```{r}
+rand_int <- glmer(onset_next_year ~ log_population + prior_internal_conflict +
+                log_gdp_per_capita + gdp_growth_pct + (1 | country),
+              data = model_data, family = binomial())
+
+summary(rand_int)
+```
+
+```{r}
+lrt  <- as.numeric(2 * (logLik(rand_int) - logLik(full_model)))
+p_adj <- 0.5 * pchisq(lrt, df = 1, lower.tail = FALSE)
+c(LRT = lrt, p_adjusted = p_adj)
+
+# Wald z-test for growth from the mixed model, with the odds ratio and 95% CI
+w <- summary(rand_int)$coefficients["gdp_growth_pct", ]
+w                                     # Estimate, Std. Error, z value, Pr(>|z|) (two-sided)
+c(OR = exp(w["Estimate"]),
+  lower = exp(w["Estimate"] - 1.96 * w["Std. Error"]),
+  upper = exp(w["Estimate"] + 1.96 * w["Std. Error"]))
+```
+
+
+
+```{r}
+or_table <- function(model, vcov_matrix, label) {
+  est <- if (inherits(model, "merMod")) lme4::fixef(model) else coef(model)
+  se  <- sqrt(diag(as.matrix(vcov_matrix)))
+  z   <- est / se
+  data.frame(
+    logistic_regression_model  = label,
+    term     = names(est),
+    estimate = est,
+    std_error = se,
+    OR       = exp(est),
+    ci_lower = exp(est - 1.96 * se),
+    ci_upper = exp(est + 1.96 * se),
+    p_two_sided = 2 * pnorm(-abs(z)),
+    row.names = NULL
+  )
+}
+
+or_ordinary  <- or_table(full_model, vcov(full_model), "Ordinary")
+or_rand_int <- or_table(rand_int, vcov(rand_int), "Random Intercept")
+
+or_summary <- rbind(or_ordinary, or_rand_int)
+or_summary <- subset(or_summary, term != "(Intercept)")
+
+knitr::kable(or_summary, digits = 3, row.names = FALSE)
+```
+
+
+
