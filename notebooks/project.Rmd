@@ -5,6 +5,11 @@ output:
     toc: true
 ---
 
+```{r, include=FALSE}
+# Run all chunks from the project folder (one level above notebooks/)
+knitr::opts_knit$set(root.dir = normalizePath(if (file.exists("finalproj_139.Rproj")) "." else ".."))
+```
+
 ## Setup
 
 ```{r, message=FALSE}
@@ -82,15 +87,6 @@ load("data/vdem.RData")
 vdem <- vdem |>
   select(country_name, country_text_id, year, v2x_polyarchy, v2x_libdem) |>
   filter(country_text_id %in% country_codes, year >= start_year, year <= end_year)
-```
-
-### Victimhood replication data
-
-Rows are study/effect-level estimates, not country-years. See
-`data/victimhood/KSV_codebook.docx` before filtering.
-
-```{r}
-victimhood <- read.csv("data/victimhood/KSV_dataset.csv")
 ```
 
 ## Basic checks

@@ -1,10 +1,10 @@
 # ECONOMIC DECLINE AND NEXT-YEAR INTERNAL CONFLICT
-# This builds on eda_simple.R, with a country-year conflict dataset.
+# This builds on scripts/01_eda_simple.R, with a country-year conflict dataset.
 
 # 1. RUN OUR ECONOMIC DATA PREPARATION --------------------------------------
-source("eda_simple.R")
+source("scripts/01_eda_simple.R")
 library(dplyr)
-dir.create("outputs_prediction", showWarnings = FALSE)
+dir.create("outputs/prediction", recursive = TRUE, showWarnings = FALSE)
 
 # 2. READ THE COUNTRY-LEVEL CONFLICT DATA -----------------------------------
 onset <- read.csv("data/ucdp_country_onset_25_1.csv")
@@ -35,7 +35,7 @@ country_matches <- onset %>%
   distinct(gwno_a, name) %>%
   left_join(codes, by = "gwno_a") %>%
   left_join(distinct(economy, country_code, country), by = "country_code")
-write.csv(country_matches, "outputs_prediction/country_matches.csv", row.names = FALSE)
+write.csv(country_matches, "outputs/prediction/country_matches.csv", row.names = FALSE)
 print(country_matches %>% filter(is.na(country)))
 
 # 3. IDENTIFY ACTIVE CONFLICT AND PRIOR CONFLICT ---------------------------
@@ -96,11 +96,11 @@ panel <- eligible %>%
   left_join(economy, by = c("country_code", "year"))
 
 unmatched <- panel %>% filter(is.na(country))
-write.csv(unmatched, "outputs_prediction/unmatched_country_years.csv", row.names = FALSE)
+write.csv(unmatched, "outputs/prediction/unmatched_country_years.csv", row.names = FALSE)
 
 panel <- panel %>% filter(!is.na(country))
 stopifnot(!anyDuplicated(panel[, c("gwno_a", "year")] ))
-write.csv(panel, "outputs_prediction/eligible_panel.csv", row.names = FALSE)
+write.csv(panel, "outputs/prediction/eligible_panel.csv", row.names = FALSE)
 
 # Inspect example rows. Each row is one country's economic conditions in t,
 # paired with the internal-conflict onset outcome for t+1.
@@ -127,10 +127,10 @@ onset_rates <- panel %>%
     .groups = "drop"
   )
 print(onset_rates)
-write.csv(sample_counts, "outputs_prediction/sample_counts.csv", row.names = FALSE)
-write.csv(onset_rates, "outputs_prediction/onset_rates.csv", row.names = FALSE)
+write.csv(sample_counts, "outputs/prediction/sample_counts.csv", row.names = FALSE)
+write.csv(onset_rates, "outputs/prediction/onset_rates.csv", row.names = FALSE)
 
-png("outputs_prediction/onset_rates.png", width = 1000, height = 650)
+png("outputs/prediction/onset_rates.png", width = 1000, height = 650)
 barplot(onset_rates$onset_rate_percent, names.arg = onset_rates$downturn,
         col = c("salmon", "steelblue"),
         ylab = "Next-year internal conflict onset (%)",
@@ -191,10 +191,10 @@ performance <- data.frame(
     -mean(y * log(p_economic) + (1 - y) * log(1 - p_economic)))
 )
 print(performance)
-write.csv(performance, "outputs_prediction/model_performance.csv", row.names = FALSE)
-write.csv(test, "outputs_prediction/test_predictions.csv", row.names = FALSE)
+write.csv(performance, "outputs/prediction/model_performance.csv", row.names = FALSE)
+write.csv(test, "outputs/prediction/test_predictions.csv", row.names = FALSE)
 write.csv(data.frame(term = names(coef(economic_model)), coefficient = coef(economic_model)),
-          "outputs_prediction/economic_model_coefficients.csv", row.names = FALSE)
+          "outputs/prediction/economic_model_coefficients.csv", row.names = FALSE)
 
 # Interpretation limits:
 # - These rates and models describe association, not economic causes of war.
@@ -204,4 +204,4 @@ write.csv(data.frame(term = names(coef(economic_model)), coefficient = coef(econ
 # - Prior conflict means observed history since 1946, not all earlier history.
 # - Missing economies, boundary exclusions, and missing predictors restrict
 #   the population to which these results apply.
-message("Finished. Start with outputs_prediction/onset_rates.csv and model_performance.csv.")
+message("Finished. Start with outputs/prediction/onset_rates.csv and model_performance.csv.")

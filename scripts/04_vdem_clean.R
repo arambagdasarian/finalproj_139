@@ -1,13 +1,13 @@
 # CLEAN THE V-DEM DATA
-# This follows the same steps as eda_simple.R: load, restrict the years,
+# This follows the same steps as scripts/01_eda_simple.R: load, restrict the years,
 # check quality, audit the country matches, summarize, and save the tables.
 
 # 1. RUN OUR ECONOMIC DATA PREPARATION --------------------------------------
 # We need the economy table to check that V-Dem countries match World Bank codes.
-source("eda_simple.R")
+source("scripts/01_eda_simple.R")
 library(dplyr)
 library(tidyr)
-dir.create("outputs_vdem", showWarnings = FALSE)
+dir.create("outputs/vdem", recursive = TRUE, showWarnings = FALSE)
 
 # 2. READ THE V-DEM DATA ----------------------------------------------------
 # The file holds one big data frame called vdem: one row per country-year,
@@ -34,7 +34,7 @@ stopifnot(all(vdem_variables %in% names(vdem)))
 # 3. SELECT, RENAME, AND RESTRICT THE YEARS ---------------------------------
 # V-Dem's country_text_id uses the same three-letter style as the World Bank
 # country code, so we can match on BOTH country_code and year like in
-# eda_simple.R. The matches are audited in section 6.
+# scripts/01_eda_simple.R. The matches are audited in section 6.
 # The window is 1990-2024, matching the economic data.
 vdem_clean <- as_tibble(vdem) %>%
   select(country = country_name, country_code = country_text_id,
@@ -107,11 +107,11 @@ print(vdem_not_in_economy)
 print(economy_not_in_vdem, n = Inf)
 
 # 7. MERGE V-DEM INTO THE PREDICTION PANEL ----------------------------------
-# Run conflict_prediction.R first if eligible_panel.csv does not exist.
+# Run scripts/02_conflict_prediction.R first if eligible_panel.csv does not exist.
 # Each panel row is a country's conditions in year t paired with the onset
 # outcome in t+1. Matching V-Dem on the SAME year t keeps every predictor at
 # t or earlier, so no future information enters.
-panel <- read.csv("outputs_prediction/eligible_panel.csv")
+panel <- read.csv("outputs/prediction/eligible_panel.csv")
 stopifnot(!anyDuplicated(vdem_clean[, c("country_code", "year")]))
 
 panel_vdem <- panel %>%
@@ -202,18 +202,18 @@ print(panel_categorical_table, n = Inf)
 # 9. SAVE THE CLEANED DATA AND TABLES ---------------------------------------
 # panel_with_vdem.csv has complete V-Dem rows only. The rows removed are
 # listed in dropped_rows.csv.
-write.csv(panel_continuous_table, "outputs_vdem/panel_continuous_summary.csv",
+write.csv(panel_continuous_table, "outputs/vdem/panel_continuous_summary.csv",
           row.names = FALSE)
-write.csv(panel_categorical_table, "outputs_vdem/panel_categorical_summary.csv",
+write.csv(panel_categorical_table, "outputs/vdem/panel_categorical_summary.csv",
           row.names = FALSE)
-write.csv(panel_final, "outputs_vdem/panel_with_vdem.csv", row.names = FALSE)
-write.csv(merge_counts, "outputs_vdem/merge_counts.csv", row.names = FALSE)
-write.csv(dropped_rows, "outputs_vdem/dropped_rows.csv", row.names = FALSE)
-write.csv(vdem_clean, "outputs_vdem/vdem_clean.csv", row.names = FALSE)
-write.csv(continuous_table, "outputs_vdem/continuous_summary.csv", row.names = FALSE)
-write.csv(regime_table, "outputs_vdem/regime_summary.csv", row.names = FALSE)
-write.csv(quality_checks, "outputs_vdem/quality_checks.csv", row.names = FALSE)
-write.csv(vdem_not_in_economy, "outputs_vdem/vdem_not_in_economy.csv", row.names = FALSE)
-write.csv(economy_not_in_vdem, "outputs_vdem/economy_not_in_vdem.csv", row.names = FALSE)
+write.csv(panel_final, "outputs/vdem/panel_with_vdem.csv", row.names = FALSE)
+write.csv(merge_counts, "outputs/vdem/merge_counts.csv", row.names = FALSE)
+write.csv(dropped_rows, "outputs/vdem/dropped_rows.csv", row.names = FALSE)
+write.csv(vdem_clean, "outputs/vdem/vdem_clean.csv", row.names = FALSE)
+write.csv(continuous_table, "outputs/vdem/continuous_summary.csv", row.names = FALSE)
+write.csv(regime_table, "outputs/vdem/regime_summary.csv", row.names = FALSE)
+write.csv(quality_checks, "outputs/vdem/quality_checks.csv", row.names = FALSE)
+write.csv(vdem_not_in_economy, "outputs/vdem/vdem_not_in_economy.csv", row.names = FALSE)
+write.csv(economy_not_in_vdem, "outputs/vdem/economy_not_in_vdem.csv", row.names = FALSE)
 
-message("Finished. Open outputs_vdem for the cleaned data and tables.")
+message("Finished. Open outputs/vdem for the cleaned data and tables.")

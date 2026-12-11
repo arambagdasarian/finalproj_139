@@ -1,4 +1,6 @@
-# Run once from the project root: source("download_data.R")
+# Not needed to reproduce our results: every dataset is already in data/.
+# This records how the World Bank, UCDP/PRIO, and V-Dem files were obtained.
+# Run from the project folder with source("data/download_data.R").
 # Existing files are reused. To refresh, remove the relevant downloaded file first.
 dir.create("data", showWarnings = FALSE)
 options(timeout = 600)
@@ -69,47 +71,7 @@ try_download("V-Dem", download_one(
   "https://raw.githubusercontent.com/vdeminstitute/vdemdata/V16/data/vdem.RData",
   "data/vdem.RData"))
 
-try_download("Victimhood replication data", {
-  marker <- "data/victimhood/.download_complete"
-  if (file.exists(marker)) {
-    message("Already present: data/victimhood/")
-  } else {
-    if (!requireNamespace("jsonlite", quietly = TRUE)) stop("Install jsonlite first")
-    metadata_url <- "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/UTPGMN"
-    metadata <- jsonlite::fromJSON(metadata_url, simplifyVector = FALSE)
-    if (!identical(metadata$status, "OK")) stop("Could not read dataset metadata")
-    version <- metadata$data$latestVersion
-    if (!identical(version$versionState, "RELEASED")) stop("Dataset version is not published")
-    version_id <- paste(version$versionNumber, version$versionMinorNumber, sep = ".")
-    url <- paste0("https://dataverse.harvard.edu/api/access/dataset/:persistentId/versions/",
-                  version_id, "?persistentId=doi:10.7910/DVN/UTPGMN")
-    archive <- tempfile(fileext = ".zip")
-    unpacked <- tempfile()
-    tryCatch({
-      download.file(url, archive, mode = "wb", method = "libcurl", quiet = TRUE)
-      members <- unzip(archive, list = TRUE)$Name
-      if (!length(members) || any(grepl("(^/|^[A-Za-z]:|(^|[/\\\\])\\.\\.([/\\\\]|$))", members))) stop("Invalid archive")
-      dir.create(unpacked)
-      unzip(archive, exdir = unpacked)
-      expected <- vapply(version$files, function(x) x$dataFile$filename, character(1))
-      if (length(setdiff(expected, basename(list.files(unpacked, recursive = TRUE))))) {
-        stop("Dataset bundle is incomplete; check the Dataverse page")
-      }
-      dir.create("data/victimhood", showWarnings = FALSE)
-      contents <- list.files(unpacked, full.names = TRUE, all.files = TRUE, no.. = TRUE)
-      if (!all(file.copy(contents, "data/victimhood", recursive = TRUE, overwrite = TRUE))) stop("Could not save bundle")
-      files <- list.files("data/victimhood", recursive = TRUE, full.names = TRUE)
-      for (path in files) record_source(path, url)
-      writeLines(paste("Dataverse version", version_id), marker)
-      message("Saved: data/victimhood/")
-    }, finally = {
-      unlink(archive)
-      unlink(unpacked, recursive = TRUE)
-    })
-  }
-})
-
 if (length(failures)) {
   stop(paste(c("Downloads still pending:", failures), collapse = "\n"), call. = FALSE)
 }
-message("Data are ready. Open project.Rmd and run the notebook.")
+message("Data are ready. See README.md for how to run the analysis.")

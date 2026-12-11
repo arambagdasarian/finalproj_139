@@ -1,17 +1,17 @@
 # EDA: EARLIER CONFLICT HISTORY AND THE SAMPLE FOR HYPOTHESES 1 AND 1b
 # This describes the data needed for the growth-and-conflict hypotheses. It
 # builds the country-year table and summarizes it. It does not fit any model.
-# Run conflict_prediction.R and vdem_clean.R first. They create the country
+# Run scripts/02_conflict_prediction.R and scripts/04_vdem_clean.R first. They create the country
 # matches and the cleaned V-Dem table that this script reads.
 
 # 1. RUN OUR ECONOMIC DATA PREPARATION --------------------------------------
-source("eda_simple.R")
+source("scripts/01_eda_simple.R")
 library(dplyr)
 library(tidyr)
-dir.create("outputs_history", showWarnings = FALSE)
+dir.create("outputs/history", recursive = TRUE, showWarnings = FALSE)
 
 # 2. READ THE CONFLICT, MATCH, AND V-DEM TABLES -------------------------------
-# Active conflict comes from the UCDP onset file, as in conflict_prediction.R.
+# Active conflict comes from the UCDP onset file, as in scripts/02_conflict_prediction.R.
 # An empty conflict_ids field means no active internal conflict that year.
 onset <- read.csv("data/ucdp_country_onset_25_1.csv") %>%
   mutate(active_internal = as.integer(
@@ -19,10 +19,10 @@ onset <- read.csv("data/ucdp_country_onset_25_1.csv") %>%
   select(gwno_a, ucdp_country = name, year, active_internal) %>%
   arrange(gwno_a, year)
 
-# Reuse the audited UCDP-to-World Bank matches saved by conflict_prediction.R.
-matches <- read.csv("outputs_prediction/country_matches.csv") %>%
+# Reuse the audited UCDP-to-World Bank matches saved by scripts/02_conflict_prediction.R.
+matches <- read.csv("outputs/prediction/country_matches.csv") %>%
   select(gwno_a, country_code)
-vdem_clean <- read.csv("outputs_vdem/vdem_clean.csv") %>%
+vdem_clean <- read.csv("outputs/vdem/vdem_clean.csv") %>%
   select(country_code, year, v2x_polyarchy)
 
 # 3. COUNT CONFLICT YEARS IN EARLIER WINDOWS --------------------------------
@@ -62,7 +62,7 @@ stopifnot(check$conflict_years_1_to_5 + check$conflict_years_6_to_10 +
                                     onset$year %in% 1995:2009]))
 
 # 4. MATCH TO THE ECONOMIC AND V-DEM DATA -----------------------------------
-# Same state-transition exclusions as conflict_prediction.R, so a predecessor
+# Same state-transition exclusions as scripts/02_conflict_prediction.R, so a predecessor
 # state is never matched to the successor's economic series. These remove
 # country-years. The conflict history behind the remaining years still comes
 # from UCDP's continuous country code, so a successor state such as Russia
@@ -182,11 +182,11 @@ growth_panel <- step_vdem %>%
   select(gwno_a, ucdp_country, country_code, country, year, gdp_growth_pct,
          active_internal, all_of(history_variables), log_gdp_lag,
          log_population, v2x_polyarchy)
-write.csv(sample_counts, "outputs_history/sample_counts.csv", row.names = FALSE)
-write.csv(window_summary, "outputs_history/window_summary.csv", row.names = FALSE)
-write.csv(window_levels, "outputs_history/window_levels.csv", row.names = FALSE)
-write.csv(correlations, "outputs_history/window_correlations.csv", row.names = FALSE)
-write.csv(short_history, "outputs_history/short_history_countries.csv", row.names = FALSE)
-write.csv(growth_panel, "outputs_history/growth_panel.csv", row.names = FALSE)
+write.csv(sample_counts, "outputs/history/sample_counts.csv", row.names = FALSE)
+write.csv(window_summary, "outputs/history/window_summary.csv", row.names = FALSE)
+write.csv(window_levels, "outputs/history/window_levels.csv", row.names = FALSE)
+write.csv(correlations, "outputs/history/window_correlations.csv", row.names = FALSE)
+write.csv(short_history, "outputs/history/short_history_countries.csv", row.names = FALSE)
+write.csv(growth_panel, "outputs/history/growth_panel.csv", row.names = FALSE)
 
-message("Finished. Open outputs_history for the tables and the country-year panel.")
+message("Finished. Open outputs/history for the tables and the country-year panel.")

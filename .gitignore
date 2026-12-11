@@ -22,3 +22,6 @@ private/
 .aws/
 .codex/
 .agents/
+
+# Rendered HTML previews (PDFs of the notebooks are kept).
+*.html
