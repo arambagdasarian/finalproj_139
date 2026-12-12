@@ -1,6 +1,6 @@
 # Economic Decline and Internal Armed Conflict
 
-**STAT 139 Final Project** · Zaid Al-Ississ, Aram Bagdasarian, Kseniia Burdiuzha
+**STAT 139 Final Project** Zaid Al-Ississ, Aram Bagdasarian, Kseniia Burdiuzha
 
 We study whether economic deterioration is related to internal armed conflict across countries from 1990 to 2024. Using one observation per country per year, we ask three questions:
 
