@@ -21,7 +21,7 @@ All results describe associations, not causal effects.
 3. Install the packages once, in the RStudio Console:
 
    ```r
-   install.packages(c("dplyr", "tidyr", "ggplot2", "scales", "car", "lme4", "rmarkdown", "knitr"))
+   install.packages(c("dplyr", "tidyr", "ggplot2", "scales", "car", "lme4", "rmarkdown", "knitr", "sandwich", "lmtest"))
    # Only if you do not already have LaTeX:
    install.packages("tinytex"); tinytex::install_tinytex()
    ```
@@ -53,7 +53,8 @@ finalproj_139/
     ├── prediction/            Onset panel, onset rates, preliminary models
     ├── graphs/                Revised EDA figures and bootstrap intervals
     ├── vdem/                  Cleaned V-Dem data and merge audit
-    ├── history/               Panel for the growth-during-conflict analysis
+    ├── history/               Panel for proposed adjusted models
+    ├── h1/                    Unadjusted OLS, diagnostics and figures
     └── h3/                    Hypothesis 3 tests, robustness, and calibration
 ```
 
@@ -65,24 +66,28 @@ finalproj_139/
 | 2 | `scripts/02_conflict_prediction.R` | Matches World Bank countries to UCDP country codes, builds the **onset panel** (country-years at peace in *t*−1 and *t*, paired with onset in *t*+1), compares onset rates after a decline versus no decline, and fits the preliminary logistic models. | `outputs/prediction/eligible_panel.csv`, `onset_rates.csv`, `model_performance.csv` |
 | 3 | `scripts/03_improve_graphs.R` | Draws the growth and inflation histograms and estimates a 95% interval for the onset-rate difference by resampling whole countries. | `outputs/graphs/` |
 | 4 | `scripts/04_vdem_clean.R` | Cleans the V-Dem indices and merges them into the onset panel, recording every row that is dropped. | `outputs/vdem/panel_with_vdem.csv`, `merge_counts.csv` |
-| 5 | `scripts/05_conflict_history_eda.R` | Builds the **growth panel** (all country-years, with active conflict and counts of conflict years 1–5, 6–10, and 11–15 years earlier) used for Hypothesis 1. | `outputs/history/growth_panel.csv` |
+| 5 | `scripts/05_conflict_history_eda.R` | Builds the **growth panel** (all country-years, with active conflict and counts of conflict years 1–5, 6–10, and 11–15 years earlier) for proposed adjusted models. | `outputs/history/growth_panel.csv` |
 | 6 | `scripts/06_hypothesis3.R` | **Hypothesis 3.** Trains a baseline and an economic logistic model on 1990–2013, scores them on 2014–2023 with log loss and Brier score, tests the improvement with a country bootstrap, and checks other training cutoffs and calibration. | `outputs/h3/` |
+| 7 | `scripts/07_hypothesis1.R` | Unadjusted OLS, country-clustered tests, diagnostics, winsorization and figures. Requires outputs from steps 2 and 4. | `outputs/h1/` |
 | – | `notebooks/logistic_model.Rmd` | **Hypothesis 2.** Ordinary and random-intercept logistic regressions for next-year onset, with checks of linearity in the log-odds, multicollinearity, and influential observations. | `notebooks/logistic_model.pdf` |
 | – | `notebooks/report.Rmd` | Exploratory data analysis report (sample construction, variable summaries, missingness, and the proposed models). Reads the saved outputs. | `notebooks/report.pdf` |
 | – | `notebooks/project.Rmd` | Initial data loading and checks for 20 Latin American countries, the project's original regional focus. Not needed for the final results. | (renders locally) |
 
 ### Two analysis samples
 
-The research questions need different samples, so we build two.
+The research questions require different samples, so we build two samples.
 
+
+- **Growth panel (Hypothesis 1).** Script 07 uses 6,494 observations in 192 countries, including 1,002 active-conflict years. To reproduce the reported sample, it retains Ethiopia in 1990–1993 and excludes Serbia in 2007, unlike script 05. It requires neither V-Dem controls nor 15 years of history. In `tests.csv`, all intervals are two-sided. The active mean has a lower-tail test. The variance comparison uses country clustering, while the conventional Breusch–Pagan test assumes independence.
 - **Onset panel (Hypotheses 2 and 3).** A country-year is included only if the country had no active internal conflict in *t*−1 or *t*, because a new conflict cannot begin while one is already under way. Predictors from year *t* are paired with onset in year *t*+1. This gives 5,266 country-years, of which 5,159 have observed growth. Requiring complete V-Dem data leaves 4,542. About 2% are followed by an onset.
-- **Growth panel (Hypothesis 1).** All matched country-years, with and without active conflict. Countries with fewer than 15 years of prior conflict records are dropped so the history windows are complete. This gives 5,416 country-years in 171 countries, 957 of them with active internal conflict.
+
+**Additional history sample for proposed adjusted models.** Countries with fewer than 15 years of prior conflict records are excluded to ensure the history windows are complete. This yields 5,416 country-years across 171 countries, 957 of which have active internal conflict.
 
 ---
 
 ## Data
 
-Every dataset is included in `data/`, so nothing needs to be downloaded. `data/sources.csv` and `data/prediction_sources.csv` record each file's source URL, version, and MD5 checksum. `data/download_data.R` shows how the World Bank, UCDP/PRIO, and V-Dem files were obtained.
+All datasets are included in `data/`, so nothing needs to be downloaded. `data/sources.csv` and `data/prediction_sources.csv` record each file's source URL, version, and MD5 checksum. `data/download_data.R` shows how the World Bank, UCDP/PRIO, and V-Dem files were obtained.
 
 | File | Contents | Source and version | License |
 |---|---|---|---|
