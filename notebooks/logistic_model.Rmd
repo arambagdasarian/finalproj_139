@@ -11,6 +11,7 @@ knitr::opts_knit$set(root.dir = normalizePath(if (file.exists("finalproj_139.Rpr
 ```
 
 ```{r, include=FALSE}
+if (!dir.exists("scripts")) setwd("..")   # move up from notebooks/ to the project root
 source("scripts/02_conflict_prediction.R")
 source("scripts/03_improve_graphs.R")
 ```
@@ -44,17 +45,12 @@ residualPlots(full_model)       # check the test table, small p value means stra
 
 # 2. Multicollinearity
 vif(full_model)                 # values above ~5 are a concern
-
-# 3. Influential rows
-plot(full_model, which = 4)     # Cook's distance, consider removing row 3731 (Iraq 2003)
-
-model_data_clean <- model_data[-3731,]
-lm1 <- glm(onset_next_year ~ log_population + prior_internal_conflict +
-              log_gdp_per_capita + gdp_growth_pct,
-            data = model_data_clean, family = binomial())
-summary(lm1)
 ```
 
+```{r}
+length(unique(model_data[model_data$onset_next_year == 1,]$ucdp_country))
+dim(model_data[model_data$onset_next_year==1,])[1]
+```
 
 ```{r}
 rand_int <- glmer(onset_next_year ~ log_population + prior_internal_conflict +
@@ -62,16 +58,16 @@ rand_int <- glmer(onset_next_year ~ log_population + prior_internal_conflict +
               data = model_data, family = binomial())
 
 summary(rand_int)
-
-rand_int_clean <- update(rand_int, data=model_data_clean)
-summary(rand_int_clean)
 ```
 
 ```{r}
 lrt  <- as.numeric(2 * (logLik(rand_int) - logLik(full_model)))
 p_adj <- 0.5 * pchisq(lrt, df = 1, lower.tail = FALSE)
 c(LRT = lrt, p_adjusted = p_adj)
+```
 
+
+```{r}
 # Wald z-test for growth from the mixed model, with the odds ratio and 95% CI
 w <- summary(rand_int)$coefficients["gdp_growth_pct", ]
 w                                     # Estimate, Std. Error, z value, Pr(>|z|) (two-sided)
