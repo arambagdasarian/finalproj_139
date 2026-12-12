@@ -57,6 +57,9 @@ rand_int <- glmer(onset_next_year ~ log_population + prior_internal_conflict +
               data = model_data, family = binomial())
 
 summary(rand_int)
+
+rand_int_clean <- update(rand_int, data=model_data_clean)
+summary(rand_int_clean)
 ```
 
 ```{r}
