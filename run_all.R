@@ -4,7 +4,7 @@
 # Every table and figure in outputs/ is rebuilt, then the notebooks are rendered.
 
 # 1. CHECK PACKAGES ---------------------------------------------------------
-packages <- c("dplyr", "tidyr", "ggplot2", "scales", "car", "lme4", "rmarkdown", "knitr")
+packages <- c("dplyr", "tidyr", "ggplot2", "scales", "car", "lme4", "rmarkdown", "knitr", "sandwich", "lmtest")
 missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing)) {
   stop("Install these packages first:\ninstall.packages(c(",
@@ -19,7 +19,8 @@ scripts <- c(
   "scripts/03_improve_graphs.R",        # EDA figures and bootstrap onset-rate intervals
   "scripts/04_vdem_clean.R",            # V-Dem cleaning and merge
   "scripts/05_conflict_history_eda.R",  # panel for the growth-during-conflict analysis
-  "scripts/06_hypothesis3.R"            # Hypothesis 3: out-of-sample prediction
+  "scripts/06_hypothesis3.R",           # Hypothesis 3: out-of-sample prediction
+  "scripts/07_hypothesis1.R"            # OLS and diagnostics
 )
 for (script in scripts) {
   message("\n=== Running ", script, " ===")
