@@ -5,8 +5,7 @@ library(dplyr)
 library(tidyr)
 
 # 2. READ THE DATA ---------------------------------------------------------
-# The earlier script placed copies of your downloads in the data folder.
-# Working inside stat139.Rproj makes these relative paths work.
+# Paths are relative to the project folder (open finalproj_139.Rproj).
 gdp <- read.csv("data/gdp_per_capita.csv", skip = 4, check.names = FALSE)
 population <- read.csv("data/population.csv", skip = 4, check.names = FALSE)
 inflation <- read.csv("data/inflation.csv", skip = 4, check.names = FALSE)
@@ -197,9 +196,9 @@ print(extreme_inflation)
 
 # 10. SIMPLE GRAPHS --------------------------------------------------------
 # Save plots to a separate folder so the earlier outputs are preserved.
-dir.create("outputs_simple", showWarnings = FALSE)
+dir.create("outputs/eda", recursive = TRUE, showWarnings = FALSE)
 
-png("outputs_simple/economic_distributions.png", width = 1200, height = 600)
+png("outputs/eda/economic_distributions.png", width = 1200, height = 600)
 par(mfrow = c(1, 2))
 hist(economy$gdp_growth_pct, breaks = 50,
      main = "GDP per capita growth", xlab = "Annual growth (%)", col = "lightblue")
@@ -218,21 +217,21 @@ missing_by_year <- economy %>%
     .groups = "drop"
   )
 
-png("outputs_simple/missingness.png", width = 1000, height = 650)
+png("outputs/eda/missingness.png", width = 1000, height = 650)
 matplot(missing_by_year$year, missing_by_year[, -1], type = "l", lty = 1,
         col = 1:4, xlab = "Year", ylab = "Missing observations (%)")
 legend("topright", legend = names(missing_by_year)[-1], col = 1:4, lty = 1)
 dev.off()
 
 # 11. SAVE THE TABLES ------------------------------------------------------
-write.csv(continuous_table, "outputs_simple/continuous_summary.csv", row.names = FALSE)
+write.csv(continuous_table, "outputs/eda/continuous_summary.csv", row.names = FALSE)
 write.csv(economic_categorical_table,
-          "outputs_simple/economic_categorical_summary.csv", row.names = FALSE)
+          "outputs/eda/economic_categorical_summary.csv", row.names = FALSE)
 write.csv(conflict_categorical_table,
-          "outputs_simple/conflict_categorical_summary.csv", row.names = FALSE)
-write.csv(quality_checks, "outputs_simple/quality_checks.csv", row.names = FALSE)
-write.csv(extreme_inflation, "outputs_simple/extreme_inflation.csv", row.names = FALSE)
-write.csv(missing_by_year, "outputs_simple/missing_by_year.csv", row.names = FALSE)
+          "outputs/eda/conflict_categorical_summary.csv", row.names = FALSE)
+write.csv(quality_checks, "outputs/eda/quality_checks.csv", row.names = FALSE)
+write.csv(extreme_inflation, "outputs/eda/extreme_inflation.csv", row.names = FALSE)
+write.csv(missing_by_year, "outputs/eda/missing_by_year.csv", row.names = FALSE)
 
 # 12. HYPOTHESES AND PROPOSED MODELS ----------------------------------------
 # A hypothesis is a testable statement about a relationship or parameter.
@@ -275,4 +274,4 @@ write.csv(missing_by_year, "outputs_simple/missing_by_year.csv", row.names = FAL
 # The economic and conflict tables above have different denominators and
 # cannot be directly compared as if each row represented a country-year.
 
-message("Finished. Open outputs_simple for the tables and graphs.")
+message("Finished. Open outputs/eda for the tables and graphs.")

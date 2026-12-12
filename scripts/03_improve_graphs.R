@@ -1,13 +1,13 @@
 # CLEARER EDA GRAPHS
-# Run from your RStudio project with source("improve_graphs.R").
-# Run conflict_prediction.R first if eligible_panel.csv does not exist.
+# Run from your RStudio project with source("scripts/03_improve_graphs.R").
+# Run scripts/02_conflict_prediction.R first if eligible_panel.csv does not exist.
 # All changes here concern presentation. The source data are retained.
 
 # 1. LOAD THE ECONOMIC TABLE AND MATCHED CONFLICT PANEL ----------------------
-source("eda_simple.R")
+source("scripts/01_eda_simple.R")
 library(ggplot2)
-panel <- read.csv("outputs_prediction/eligible_panel.csv")
-dir.create("outputs_graphs", showWarnings = FALSE)
+panel <- read.csv("outputs/prediction/eligible_panel.csv")
+dir.create("outputs/graphs", recursive = TRUE, showWarnings = FALSE)
 theme_set(theme_minimal(base_size = 13))
 
 # 2. SHOW THE CENTRAL DISTRIBUTIONS WITH EXPLICIT TAIL COUNTS ---------------
@@ -36,7 +36,7 @@ growth_plot <- ggplot(growth_view, aes(gdp_growth_pct)) +
                         "tail observations outside this view"),
        x = "Annual real GDP per capita growth (%)", y = "Number of country-year observations",
        caption = "WDI, 1990–2024. Missing growth values excluded from the plot. Extreme values remain in the data.")
-ggsave("outputs_graphs/gdp_growth.png", growth_plot, width = 10, height = 6, dpi = 160)
+ggsave("outputs/graphs/gdp_growth.png", growth_plot, width = 10, height = 6, dpi = 160)
 
 inflation_plot <- ggplot(inflation_view, aes(inflation_pct)) +
   geom_histogram(bins = 40, fill = "#BD8142", color = "white") +
@@ -46,7 +46,7 @@ inflation_plot <- ggplot(inflation_view, aes(inflation_pct)) +
                         "tail observations outside this view"),
        x = "Annual consumer price inflation (%)", y = "Number of country-year observations",
        caption = "WDI, 1990–2024. Dashed line is the full-sample median. Missing values excluded; tails retained in data.")
-ggsave("outputs_graphs/inflation.png", inflation_plot, width = 10, height = 6, dpi = 160)
+ggsave("outputs/graphs/inflation.png", inflation_plot, width = 10, height = 6, dpi = 160)
 
 # 3. SHOW ALL INFLATION OBSERVATIONS ON A COMPRESSED SCALE ------------------
 # asinh compresses extreme values and supports negative inflation and zero.
@@ -59,7 +59,7 @@ inflation_full <- ggplot(economy %>% filter(!is.na(inflation_pct)), aes(asinh(in
        subtitle = "All observed values shown; horizontal scale uses asinh(inflation)",
        x = "Inflation (%) on a compressed, nonlinear scale", y = "Number of country-year observations",
        caption = "Equal distances on this axis do not represent equal percentage-point changes. No observed values removed.")
-ggsave("outputs_graphs/inflation_full_range.png", inflation_full, width = 10, height = 6, dpi = 160)
+ggsave("outputs/graphs/inflation_full_range.png", inflation_full, width = 10, height = 6, dpi = 160)
 
 # 4. COMPARE ONSET RATES WITH COUNTRY-LEVEL BOOTSTRAP UNCERTAINTY -----------
 # Repeated years from the same country are related. Resample whole countries,
@@ -102,7 +102,7 @@ rate_plot <- ggplot(rates, aes(downturn, rate)) +
        subtitle = "Eligible country-years with two preceding inactive years; predictors 1990–2023",
        x = "GDP per capita in the predictor year", y = "Observed next-year onset rate",
        caption = "Lines show 95% country-bootstrap intervals (1,000 draws). Descriptive association; missing growth excluded.")
-ggsave("outputs_graphs/onset_comparison.png", rate_plot, width = 10, height = 7, dpi = 160)
+ggsave("outputs/graphs/onset_comparison.png", rate_plot, width = 10, height = 7, dpi = 160)
 
 # Estimate the difference directly. Overlapping group intervals alone do not
 # provide a formal test of whether the two rates differ.
@@ -117,6 +117,6 @@ difference_summary <- data.frame(
 )
 print(rates)
 print(difference_summary)
-write.csv(rates, "outputs_graphs/onset_rates_with_intervals.csv", row.names = FALSE)
-write.csv(difference_summary, "outputs_graphs/rate_difference.csv", row.names = FALSE)
-message("Finished. Open outputs_graphs for the revised figures.")
+write.csv(rates, "outputs/graphs/onset_rates_with_intervals.csv", row.names = FALSE)
+write.csv(difference_summary, "outputs/graphs/rate_difference.csv", row.names = FALSE)
+message("Finished. Open outputs/graphs for the revised figures.")

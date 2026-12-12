@@ -10,19 +10,24 @@ author:
 - "Aram Bagdasarian"
 ---
 
+```{r, include=FALSE}
+# Run all chunks from the project folder (one level above notebooks/)
+knitr::opts_knit$set(root.dir = normalizePath(if (file.exists("finalproj_139.Rproj")) "." else ".."))
+```
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 library(dplyr)
 
 # This report only reads the saved outputs. To refresh them, run
-# source("conflict_prediction.R"), source("improve_graphs.R"),
-# source("vdem_clean.R"), and source("conflict_history_eda.R") from the
+# source("scripts/02_conflict_prediction.R"), source("scripts/03_improve_graphs.R"),
+# source("scripts/04_vdem_clean.R"), and source("scripts/05_conflict_history_eda.R") from the
 # project folder, then knit again.
-history <- function(f) read.csv(file.path("outputs_history", f), check.names = FALSE)
-simple <- function(f) read.csv(file.path("outputs_simple", f), check.names = FALSE)
-pred   <- function(f) read.csv(file.path("outputs_prediction", f), check.names = FALSE)
-graphs <- function(f) read.csv(file.path("outputs_graphs", f), check.names = FALSE)
-vdem   <- function(f) read.csv(file.path("outputs_vdem", f), check.names = FALSE)
+history <- function(f) read.csv(file.path("outputs/history", f), check.names = FALSE)
+simple <- function(f) read.csv(file.path("outputs/eda", f), check.names = FALSE)
+pred   <- function(f) read.csv(file.path("outputs/prediction", f), check.names = FALSE)
+graphs <- function(f) read.csv(file.path("outputs/graphs", f), check.names = FALSE)
+vdem   <- function(f) read.csv(file.path("outputs/vdem", f), check.names = FALSE)
 
 fmt <- function(x) format(x, big.mark = ",", trim = TRUE)
 
@@ -78,7 +83,7 @@ knitr::kable(sample_counts, col.names = c("Step", "Country-years"),
              caption = "Prediction sample before the V-Dem merge")
 ```
 
-V-Dem was then merged on country code and year *t*, so every predictor refers to *t* or earlier. Rows without complete V-Dem values are removed and recorded in `outputs_vdem/dropped_rows.csv`.
+V-Dem was then merged on country code and year *t*, so every predictor refers to *t* or earlier. Rows without complete V-Dem values are removed and recorded in `outputs/vdem/dropped_rows.csv`.
 
 ```{r}
 knitr::kable(merge_counts, col.names = c("Step", "Count"),
@@ -130,12 +135,12 @@ knitr::kable(filter(simple("conflict_categorical_summary.csv"), variable != "loc
              caption = "UCDP/PRIO conflict file: categorical variables")
 ```
 
-Full country and location frequency tables are in `outputs_simple/`.
+Full country and location frequency tables are in `outputs/eda/`.
 
 ## Missingness and unusual observations
 
 ```{r, out.width="90%"}
-knitr::include_graphics("outputs_simple/missingness.png")
+knitr::include_graphics(normalizePath("outputs/eda/missingness.png"), rel_path = FALSE)
 ```
 
 Inflation has the largest missing-data burden. Of the `r fmt(quality$total_economy_years)` economy-years, `r fmt(quality$complete_economic_rows)` have all four economic measurements. Missing values are never treated as zero or as peace. The checks found `r quality$nonpositive_gdp` nonpositive GDP values and `r quality$nonpositive_population` nonpositive population values, so logarithms are safe.
@@ -149,17 +154,17 @@ knitr::kable(simple("extreme_inflation.csv"), digits = 1,
 ```
 
 ```{r, out.width="90%"}
-knitr::include_graphics("outputs_graphs/gdp_growth.png")
+knitr::include_graphics(normalizePath("outputs/graphs/gdp_growth.png"), rel_path = FALSE)
 ```
 
 ```{r, out.width="90%"}
-knitr::include_graphics("outputs_graphs/inflation.png")
+knitr::include_graphics(normalizePath("outputs/graphs/inflation.png"), rel_path = FALSE)
 ```
 
 The two histograms above show the middle 98 percent of each variable, and the subtitles count the observations outside the view. Those observations stay in the analysis data. The next figure shows every inflation value on a compressed (asinh) horizontal scale. Equal distances on that axis do not represent equal percentage-point changes.
 
 ```{r, out.width="90%"}
-knitr::include_graphics("outputs_graphs/inflation_full_range.png")
+knitr::include_graphics(normalizePath("outputs/graphs/inflation_full_range.png"), rel_path = FALSE)
 ```
 
 ## Hypotheses and models
@@ -202,14 +207,14 @@ knitr::kable(history_counts, col.names = c("Step", "Country-years"),
              caption = "Sample for the linear models (Hypotheses 1 and 1b)")
 ```
 
-Of the `r fmt(hn[["With a World Bank economy match"]])` matched country-years, `r fmt(hn[["Fewer than 15 prior years of UCDP records"]])` have a shorter history and are dropped. They belong to newer states, such as the countries that emerged after 1991. After the other steps, `r fmt(hn[["Ready for the linear models (Hypotheses 1 and 1b)"]])` country-years in `r hn[["Countries ready for the linear models"]]` countries remain, and `r fmt(hn[["Ready rows with active internal conflict in year t"]])` of them have an active conflict in year *t*. The list of dropped countries is in `outputs_history/short_history_countries.csv`.
+Of the `r fmt(hn[["With a World Bank economy match"]])` matched country-years, `r fmt(hn[["Fewer than 15 prior years of UCDP records"]])` have a shorter history and are dropped. They belong to newer states, such as the countries that emerged after 1991. After the other steps, `r fmt(hn[["Ready for the linear models (Hypotheses 1 and 1b)"]])` country-years in `r hn[["Countries ready for the linear models"]]` countries remain, and `r fmt(hn[["Ready rows with active internal conflict in year t"]])` of them have an active conflict in year *t*. The list of dropped countries is in `outputs/history/short_history_countries.csv`.
 
 ```{r}
 stats_table(history_summary,
             "Conflict history variables, all matched country-years 1990-2024")
 ```
 
-Each window is a count of conflict years between 0 and 5, and most country-years have none. About `r round(history_levels$percent_of_nonmissing[history_levels$variable == "conflict_years_1_to_5" & history_levels$level == 0])` percent have no conflict year in *t*−1 through *t*−5, and about `r round(history_levels$percent_of_nonmissing[history_levels$variable == "conflict_years_1_to_5" & history_levels$level == 5])` percent have conflict in all five. The count at every level is in `outputs_history/window_levels.csv`.
+Each window is a count of conflict years between 0 and 5, and most country-years have none. About `r round(history_levels$percent_of_nonmissing[history_levels$variable == "conflict_years_1_to_5" & history_levels$level == 0])` percent have no conflict year in *t*−1 through *t*−5, and about `r round(history_levels$percent_of_nonmissing[history_levels$variable == "conflict_years_1_to_5" & history_levels$level == 5])` percent have conflict in all five. The count at every level is in `outputs/history/window_levels.csv`.
 
 ```{r}
 cor_labels <- c("Current conflict", "Years 1-5 earlier", "Years 6-10 earlier",
@@ -253,7 +258,7 @@ knitr::kable(rates, digits = 2, format.args = list(big.mark = ","),
 The onset rate is `r round(onset_rates$rate[onset_rates$downturn == "Decline"], 2)` percent after a GDP decline and `r round(onset_rates$rate[onset_rates$downturn == "No decline"], 2)` percent after no decline, a difference of `r round(rate_diff$estimate_percentage_points, 2)` percentage points. Its 95 percent country-bootstrap interval runs from `r round(rate_diff$lower, 2)` to `r round(rate_diff$upper, 2)` points. That interval includes zero, so the descriptive data do not show a clear difference between the groups. The bootstrap resamples whole countries (1,000 draws) because years within a country are related.
 
 ```{r, out.width="90%"}
-knitr::include_graphics("outputs_graphs/onset_comparison.png")
+knitr::include_graphics(normalizePath("outputs/graphs/onset_comparison.png"), rel_path = FALSE)
 ```
 
 ## Limitations and next steps

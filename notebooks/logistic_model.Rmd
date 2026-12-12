@@ -6,8 +6,13 @@ output:
 ---
 
 ```{r, include=FALSE}
-source("conflict_prediction.R")
-source("improve_graphs.R")
+# Run all chunks from the project folder (one level above notebooks/)
+knitr::opts_knit$set(root.dir = normalizePath(if (file.exists("finalproj_139.Rproj")) "." else ".."))
+```
+
+```{r, include=FALSE}
+source("scripts/02_conflict_prediction.R")
+source("scripts/03_improve_graphs.R")
 ```
 
 

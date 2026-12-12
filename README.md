@@ -1,107 +1,115 @@
-# Economic development and internal armed conflict
+# Economic Decline and Internal Armed Conflict
 
-This STAT 139 final project investigates whether economic deterioration helps predict the onset of internal armed conflict in the following year. The project currently includes exploratory data analysis, a matched country-year dataset, preliminary logistic regression models, and revised graphs.
+**STAT 139 Final Project** Zaid Al-Ississ, Aram Bagdasarian, Kseniia Burdiuzha
 
-## Research question and hypotheses
+We study whether economic deterioration is related to internal armed conflict across countries from 1990 to 2024. Using one observation per country per year, we ask three questions:
 
-**Can economic deterioration improve predictions of internal armed conflict beginning in the following year?**
+1. **Hypothesis 1.** Is real GDP per capita growth lower in years with an active internal conflict? (OLS with country-clustered standard errors)
+2. **Hypothesis 2.** Is lower growth in year *t* associated with higher odds of a new internal conflict in year *t*+1? (Ordinary logistic regression and logistic regression with a country random intercept)
+3. **Hypothesis 3.** Do GDP per capita and its growth improve predictions of conflict onset in later years that the model did not see? (Out-of-sample comparison with a country bootstrap)
 
-- **Hypothesis 1.** Lower real GDP per capita growth is associated with higher next-year conflict-onset risk. In the economic logistic model, the null hypothesis is that the growth coefficient equals zero. The directional alternative is that it is negative.
-- **Hypothesis 2.** Adding GDP per capita and economic growth improves predictions on later test years compared with a baseline using population and previous conflict history.
+All results describe associations, not causal effects.
 
-The analysis studies associations and predictive performance. A causal interpretation would require additional research design.
+---
 
-## Run the project in RStudio
+## How to reproduce our results
 
-1. Open `stat139.Rproj` from this folder.
-2. If needed, install the packages once in the Console.
+**Requirements:** R (we used 4.4.1) and RStudio. LaTeX is needed only to render the notebooks to PDF.
 
-```r
-install.packages(c("dplyr", "tidyr", "ggplot2"))
+1. Clone or download this repository.
+2. Open **`finalproj_139.Rproj`** in RStudio. This sets the working directory to the project folder, which every script assumes.
+3. Install the packages once, in the RStudio Console:
+
+   ```r
+   install.packages(c("dplyr", "tidyr", "ggplot2", "scales", "car", "lme4", "rmarkdown", "knitr", "sandwich", "lmtest"))
+   # Only if you do not already have LaTeX:
+   install.packages("tinytex"); tinytex::install_tinytex()
+   ```
+
+4. Run everything:
+
+   ```r
+   source("run_all.R")
+   ```
+
+This takes under a minute. It rebuilds every table and figure in `outputs/` from the raw data in `data/` and renders the notebooks in `notebooks/` to PDF. **No data are downloaded.** The bootstrap uses a fixed seed, so the numbers match ours exactly.
+
+You can also run any single step on its own, for example `source("scripts/06_hypothesis3.R")`, or open a notebook and knit it. Later steps read files written by earlier ones, so run the scripts in number order, or run `run_all.R` once first.
+
+---
+
+## What is in this repository
+
+```
+finalproj_139/
+├── README.md
+├── finalproj_139.Rproj        Open this in RStudio
+├── run_all.R                  Runs the full analysis from start to finish
+├── data/                      Raw input data (unchanged from the sources)
+├── scripts/                   Analysis scripts, numbered in the order they run
+├── notebooks/                 R Markdown notebooks and their rendered PDFs
+└── outputs/                   Every table (.csv) and figure the scripts produce
+    ├── eda/                   Economic summaries, quality checks, missingness
+    ├── prediction/            Onset panel, onset rates, preliminary models
+    ├── graphs/                Revised EDA figures and bootstrap intervals
+    ├── vdem/                  Cleaned V-Dem data and merge audit
+    ├── history/               Panel for proposed adjusted models
+    ├── h1/                    Unadjusted OLS, diagnostics and figures
+    └── h3/                    Hypothesis 3 tests, robustness, and calibration
 ```
 
-3. Run the following commands in order from the project root.
+### Analysis pipeline
 
-```r
-source("conflict_prediction.R")
-source("improve_graphs.R")
-```
+| Step | File | What it does | Main outputs |
+|---|---|---|---|
+| 1 | `scripts/01_eda_simple.R` | Reads the World Bank files, removes regional and income-group aggregates, reshapes to one row per country-year, computes GDP per capita growth and the downturn indicator, and summarizes every variable and its missingness. | `outputs/eda/` |
+| 2 | `scripts/02_conflict_prediction.R` | Matches World Bank countries to UCDP country codes, builds the **onset panel** (country-years at peace in *t*−1 and *t*, paired with onset in *t*+1), compares onset rates after a decline versus no decline, and fits the preliminary logistic models. | `outputs/prediction/eligible_panel.csv`, `onset_rates.csv`, `model_performance.csv` |
+| 3 | `scripts/03_improve_graphs.R` | Draws the growth and inflation histograms and estimates a 95% interval for the onset-rate difference by resampling whole countries. | `outputs/graphs/` |
+| 4 | `scripts/04_vdem_clean.R` | Cleans the V-Dem indices and merges them into the onset panel, recording every row that is dropped. | `outputs/vdem/panel_with_vdem.csv`, `merge_counts.csv` |
+| 5 | `scripts/05_conflict_history_eda.R` | Builds the **growth panel** (all country-years, with active conflict and counts of conflict years 1–5, 6–10, and 11–15 years earlier) for proposed adjusted models. | `outputs/history/growth_panel.csv` |
+| 6 | `scripts/06_hypothesis3.R` | **Hypothesis 3.** Trains a baseline and an economic logistic model on 1990–2013, scores them on 2014–2023 with log loss and Brier score, tests the improvement with a country bootstrap, and checks other training cutoffs and calibration. | `outputs/h3/` |
+| 7 | `scripts/07_hypothesis1.R` | Unadjusted OLS, country-clustered tests, diagnostics, winsorization and figures. Requires outputs from steps 2 and 4. | `outputs/h1/` |
+| – | `notebooks/logistic_model.Rmd` | **Hypothesis 2.** Ordinary and random-intercept logistic regressions for next-year onset, with checks of linearity in the log-odds, multicollinearity, and influential observations. | `notebooks/logistic_model.pdf` |
+| – | `notebooks/report.Rmd` | Exploratory data analysis report (sample construction, variable summaries, missingness, and the proposed models). Reads the saved outputs. | `notebooks/report.pdf` |
+| – | `notebooks/project.Rmd` | Initial data loading and checks for 20 Latin American countries, the project's original regional focus. Not needed for the final results. | (renders locally) |
 
-Both scripts automatically run `eda_simple.R` to prepare the economic table. To run only the original EDA, use `source("eda_simple.R")`. Open any script in the editor to read its numbered sections and run selected lines with Command + Return on a Mac.
+### Two analysis samples
 
-The scripts read the local files in `data/`. They create their output folders and regenerate tables and figures when run. The current workflow uses R scripts and does not require rendering an R Markdown report.
+The research questions require different samples, so we build two samples.
 
-## Main files and outputs
 
-| File or folder | Purpose |
-|---|---|
-| `stat139.Rproj` | Opens the project in RStudio with this folder as its working directory |
-| `eda_simple.R` | Imports and reshapes WDI data, removes regional aggregates, calculates growth, and creates descriptive tables and initial graphs |
-| `conflict_prediction.R` | Matches economic and conflict records, constructs the eligible prediction sample, compares onset rates, and fits and evaluates preliminary models |
-| `improve_graphs.R` | Creates revised economic histograms and onset-rate plots with country-bootstrap uncertainty intervals |
-| `data/` | Local source datasets and country-code reference |
-| `outputs_simple/` | Continuous and categorical summaries, quality checks, extreme inflation observations, missingness, and original EDA figures |
-| `outputs_prediction/` | Country matching audits, eligible country-year panel, onset rates, model coefficients, test predictions, and performance scores |
-| `outputs_graphs/` | Revised figures, onset-rate intervals, and the estimated rate difference |
-| `report.Rmd` | Earlier preliminary report source retained in the folder. Its scope predates the current prediction analysis |
+- **Growth panel (Hypothesis 1).** Script 07 uses 6,494 observations in 192 countries, including 1,002 active-conflict years. To reproduce the reported sample, it retains Ethiopia in 1990–1993 and excludes Serbia in 2007, unlike script 05. It requires neither V-Dem controls nor 15 years of history. In `tests.csv`, all intervals are two-sided. The active mean has a lower-tail test. The variance comparison uses country clustering, while the conventional Breusch–Pagan test assumes independence.
+- **Onset panel (Hypotheses 2 and 3).** A country-year is included only if the country had no active internal conflict in *t*−1 or *t*, because a new conflict cannot begin while one is already under way. Predictors from year *t* are paired with onset in year *t*+1. This gives 5,266 country-years, of which 5,159 have observed growth. Requiring complete V-Dem data leaves 4,542. About 2% are followed by an onset.
 
-Start with `outputs_simple/continuous_summary.csv`, `outputs_prediction/onset_rates.csv`, `outputs_prediction/model_performance.csv`, and `outputs_graphs/onset_comparison.png`.
+**Additional history sample for proposed adjusted models.** Countries with fewer than 15 years of prior conflict records are excluded to ensure the history windows are complete. This yields 5,416 country-years across 171 countries, 957 of which have active internal conflict.
 
-## Data sources
+---
 
-| Local file | Source and contents |
-|---|---|
-| `data/gdp_per_capita.csv` | World Bank WDI, real GDP per capita in constant 2015 US dollars, indicator `NY.GDP.PCAP.KD` |
-| `data/population.csv` | World Bank WDI, total population, indicator `SP.POP.TOTL` |
-| `data/inflation.csv` | World Bank WDI, annual consumer price inflation in percent, indicator `FP.CPI.TOTL.ZG` |
-| `data/ucdp.csv` | UCDP/PRIO Armed Conflict Dataset v26.1, used for the initial conflict-record EDA |
-| `data/ucdp_country_onset_25_1.csv` | UCDP Intrastate Country Level Onset Dataset v25.1, used for prediction outcomes and conflict history |
-| `data/countrycode_reference.csv` | Reduced reference from the countrycode R package v1.9.0, used to match Gleditsch-Ward country numbers to ISO codes |
-| `data/sources.csv` and `data/prediction_sources.csv` | Source and provenance logs |
+## Data
 
-The prediction script supplements the reference with explicit code mappings and documents exclusions around selected state transitions. UCDP abbreviations and World Bank ISO codes are different, so they must not be matched directly.
+All datasets are included in `data/`, so nothing needs to be downloaded. `data/sources.csv` and `data/prediction_sources.csv` record each file's source URL, version, and MD5 checksum. `data/download_data.R` shows how the World Bank, UCDP/PRIO, and V-Dem files were obtained.
 
-Sources and definitions are available from the [World Bank](https://data.worldbank.org/), [UCDP download center](https://ucdp.uu.se/downloads/), [UCDP onset codebook](https://ucdp.uu.se/downloads/onset/ucdp-codebook-onset-251.pdf), and [countrycode package](https://cran.r-project.org/package=countrycode).
+| File | Contents | Source and version | License |
+|---|---|---|---|
+| `gdp_per_capita.csv` | Real GDP per capita, constant 2015 US dollars | [World Bank WDI](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD), `NY.GDP.PCAP.KD` | CC BY 4.0 |
+| `population.csv` | Total population | [World Bank WDI](https://data.worldbank.org/indicator/SP.POP.TOTL), `SP.POP.TOTL` | CC BY 4.0 |
+| `inflation.csv` | Consumer price inflation, annual % | [World Bank WDI](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG), `FP.CPI.TOTL.ZG` | CC BY 4.0 |
+| `ucdp.csv` | One row per active armed conflict per year, 1946–2025 | [UCDP/PRIO Armed Conflict Dataset](https://ucdp.uu.se/downloads/) v26.1 | CC BY 4.0 |
+| `ucdp_country_onset_25_1.csv` | One row per country per year, with active internal conflict and onset indicators | [UCDP Intrastate Country Level Onset Dataset](https://ucdp.uu.se/downloads/) v25.1 | CC BY 4.0 |
+| `countrycode_reference.csv` | Lookup table matching Gleditsch–Ward country numbers to ISO codes | [countrycode](https://cran.r-project.org/package=countrycode) R package v1.9.0 | GPL-3 |
+| `vdem.RData` | Democracy and governance indices for each country-year | [V-Dem](https://v-dem.net/data/) v16 | CC BY-SA 4.0 |
 
-## Observations and sample construction
+**Notes on the data**
 
-The economic EDA covers 1990–2024 and contains 7,595 economy-year observations after excluding regional, income, and lending-group aggregates. An **economy-year** is one economy observed in one year, such as Peru in 1990. This initial sample includes territories as well as countries. The original UCDP EDA instead describes active conflict-years, so its row counts have a different denominator.
+- World Bank CSVs have four metadata lines before the header, which the scripts skip.
+- UCDP and the World Bank use different country codes. They are matched through `countrycode_reference.csv`, with explicit fixes and with years around state breakups (such as the Soviet Union and Yugoslavia) excluded. Every match and exclusion is saved in `outputs/prediction/country_matches.csv` and `unmatched_country_years.csv`.
+- Missing values are kept as missing. They are never treated as zero growth or as a year of peace.
+- Inflation has extreme values, up to 23,773% (DR Congo, 1994). They are real and are kept in the data. Figures that trim them say so in their captions.
 
-The prediction sample uses economic conditions in year t to predict an internal-conflict onset in year t+1. It includes internal and internationalized internal conflict. Predictor years run from 1990 through 2023, and outcomes run through 2024, matching the coverage of the onset dataset.
+## References
 
-Countries must have no active internal conflict in t or t−1 and have consecutive UCDP observations for t−1, t, and t+1. The following year's official `onset2` indicator supplies the outcome. Country-years without a valid economic match are excluded and saved in an audit. Some transition years are also excluded to avoid matching predecessor states to current economic series.
-
-The matched eligible panel contains 5,266 country-years. Of these, 5,159 have observed GDP growth and enter the descriptive decline comparison. The prediction dataset uses UCDP v25.1 consistently. Initial conflict summaries use v26.1, so the two releases' counts should not be assumed identical.
-
-## Preliminary models
-
-Two logistic regressions predict next-year onset probability.
-
-- **Baseline model** uses log population and an indicator for previously observed internal conflict.
-- **Economic model** adds log real GDP per capita and annual GDP per capita growth.
-
-Both models use the same complete observations. Training predictor years are 1990–2013, and test predictor years are 2014–2023. A constant probability equal to the training onset rate provides an additional benchmark. Brier score and log loss evaluate the probabilities on later test years, with lower scores indicating better performance.
-
-Inflation is summarized in the EDA but is omitted from these initial models because of its missing values and extreme observations. Prior conflict history refers to observed UCDP history since 1946.
-
-## Current results
-
-The descriptive comparison gives a next-year onset rate of 2.10% after economic decline (28 onsets in 1,333 country-years) and 1.83% after no decline (70 in 3,826). The difference is about 0.27 percentage points. Its 95% country-bootstrap interval, based on 1,000 draws, runs from approximately −0.61 to +1.31 percentage points and includes zero.
-
-The economic model has lower test Brier score and log loss than the population-and-history baseline in the current split. The test contains 1,530 complete country-years and 24 onsets, so these results remain preliminary. Improvement from adding GDP level and growth together does not isolate the predictive contribution of growth alone.
-
-These figures describe the currently saved outputs. Rerunning the scripts after changing data, exclusions, or dates may change them.
-
-## Reading the revised graphs
-
-- `gdp_growth.png` and `inflation.png` show observations between each variable's first and 99th percentiles. Their subtitles count the observations outside those views. These display choices do not remove extremes from the analysis data.
-- `inflation_full_range.png` includes all observed inflation values on an asinh-transformed horizontal scale. The tick labels show the original percentages, but equal distances do not represent equal percentage-point changes.
-- `onset_comparison.png` shows observed rates, sample counts, and 95% intervals from resampling whole countries. Resampling countries preserves dependence between observations from the same country.
-
-On the economic histograms, the vertical axis counts country-year or economy-year observations within each bar's range. It does not count distinct countries. The onset comparison's vertical axis shows the percentage of eligible observations followed by onset.
-
-## Limitations and remaining work
-
-Missing economic values, country matching, and state-transition exclusions restrict the sample. Extreme inflation and growth values need source checks before any additional transformations or exclusions. Historical economic figures are revised and published with delays, so the current exercise uses retrospective data.
-
-Conflict onsets are rare. Extend predictive evaluation with calibration, precision–recall measures, and additional time splits before drawing final conclusions. Formal coefficient tests should account for repeated observations within countries. The original late-1970s and early-1980s country examples fall outside the current analysis window.
+- World Bank. *World Development Indicators*. Retrieved November 2026.
+- Davies, S., Pettersson, T., & Öberg, M. (2026). Organized violence 1989–2025, and violent political protests. *Journal of Peace Research*.
+- Gleditsch, N. P., Wallensteen, P., Eriksson, M., Sollenberg, M., & Strand, H. (2002). Armed conflict 1946–2001: A new dataset. *Journal of Peace Research*, 39(5), 615–637.
+- Coppedge, M., et al. (2026). *V-Dem Dataset v16*. Varieties of Democracy Project.
+- Arel-Bundock, V., Enevoldsen, N., & Yetman, C. (2018). countrycode: An R package to convert country names and country codes. *Journal of Open Source Software*, 3(28), 848.
